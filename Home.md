@@ -2,7 +2,7 @@
 
 Welcome to the complete documentation for **CelestialCosmetics** — a full cosmetics **economy** for Paper networks: tags, colors, emojis, glows, a layered rank-styling system, join messages, chat emojis, sets, player trading, an Auction House, a complete crate system, and **MySQL cross-server sync**, all wrapped in a 100% configurable GUI.
 
-> The plugin is a premium resource — get it on **[BuiltByBit](https://builtbybit.com/)**. This wiki is the source of truth for setup and configuration.
+> The plugin is a premium resource — get it on **[BuiltByBit](https://builtbybit.com/resources/celestialcosmetics.119733)**. This wiki is the source of truth for setup and configuration.
 
 ## 📖 Table of Contents
 
