@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="https://raw.githubusercontent.com/iSAlexHere/CelestialCosmetics/main/CelestialCosmeticsNoBorder.png" alt="CelestialCosmetics" width="100%">
+</p>
+
 # CelestialCosmetics Wiki
 
 Welcome to the complete documentation for **CelestialCosmetics** — a full cosmetics **economy** for Paper networks: tags, colors, emojis, glows, a layered rank-styling system, join messages, chat emojis, sets, player trading, an Auction House, a complete crate system, and **MySQL cross-server sync**, all wrapped in a 100% configurable GUI.
