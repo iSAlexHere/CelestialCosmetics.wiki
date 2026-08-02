@@ -59,6 +59,6 @@ With **MySQL storage**, a player's whole cosmetic profile — owned cosmetics, e
 | **Java** | **17+** |
 | **Clients** | any version via ViaVersion / ViaBackwards |
 | **Required** | PlaceholderAPI, LuckPerms |
-| **Optional** | MySQL (network), ProtocolLib (glow+TAB), a currency plugin, ItemsAdder/Oraxen/Nexo |
+| **Optional** | MySQL (network), PacketEvents (glow+TAB), a currency plugin, ItemsAdder/Oraxen/Nexo |
 
 See [Compatibility](Compatibility) for details. Bukkit/Spigot are **not** supported — Paper only.

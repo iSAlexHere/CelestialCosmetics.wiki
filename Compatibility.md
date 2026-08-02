@@ -26,7 +26,7 @@ Players can join from **any client version** as long as you run **[ViaVersion](h
 | Plugin | Enables |
 |---|---|
 | **MySQL / MariaDB** | Cross-server sync — see [Network Sync](Network-Sync) |
-| [ProtocolLib](https://www.spigotmc.org/resources/protocollib.1997/) | Colored [Glows](Glows) that survive TAB's nametag teams |
+| [PacketEvents](https://modrinth.com/plugin/packetevents) | Colored [Glows](Glows) that survive TAB's nametag teams |
 | Vault / EdDungeons / any currency plugin | Auction House & paid crates — see [Economy Integration](Economy-Integration) |
 | ItemsAdder / Oraxen / Nexo | Custom GUI textures and rank/emoji glyphs |
 | TAB | Rank display in the tab list / nametags via `%celestial_rank_tab%` |

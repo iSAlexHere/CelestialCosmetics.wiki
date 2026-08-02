@@ -11,7 +11,7 @@
 
 The glow color comes from the player's **scoreboard team**, and nametag plugins like **TAB** manage that same team — a player can only be in one team, so TAB overrides the color and the glow goes white.
 
-**Fix:** install **[ProtocolLib](https://www.spigotmc.org/resources/protocollib.1997/)**. The plugin then intercepts team packets and forces the glow color even with TAB running (console shows `Glow: ProtocolLib hook active`). Note: since glow and nametag share the team color, coloring the glow can also color the nametag.
+**Fix:** install **[PacketEvents](https://modrinth.com/plugin/packetevents)**. The plugin then intercepts team packets and forces the glow color even with TAB running (console shows `Glow: PacketEvents hook active`). Note: since glow and nametag share the team color, coloring the glow can also color the nametag.
 
 Also remember: **you can't see your own glow** in first person — check from another player or third person (F5).
 

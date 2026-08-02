@@ -49,11 +49,11 @@ Equipping applies the outline immediately; clearing removes it immediately. The 
 %celestial_glow%   ->   the display name of the equipped glow (empty if none)
 ```
 
-## Glow + TAB (ProtocolLib)
+## Glow + TAB (PacketEvents)
 
 The glow color comes from the player's **scoreboard team**, and nametag plugins like **TAB** manage that same team — a player can only be in one team, so TAB overrides the color and the glow turns **white**.
 
-**Fix:** install **[ProtocolLib](https://www.spigotmc.org/resources/protocollib.1997/)**. When present, the plugin intercepts outgoing team packets and forces the glow color even while TAB runs (console shows `Glow: ProtocolLib hook active`). Without ProtocolLib it falls back to Bukkit teams (works on servers without TAB).
+**Fix:** install **[PacketEvents](https://modrinth.com/plugin/packetevents)**. When present, the plugin intercepts outgoing team packets and forces the glow color even while TAB runs (console shows `Glow: PacketEvents hook active`). Without PacketEvents it falls back to Bukkit teams (works on servers without TAB).
 
 > Because glow and nametag share the team color, coloring the glow can also color the player's nametag — that's a Minecraft limitation, not a bug.
 
