@@ -24,6 +24,7 @@ celestial.cosmetics.rankbg.plate_short    # rank background
 celestial.cosmetics.emoji.heart
 celestial.cosmetics.glow.aqua
 celestial.cosmetics.joinmessage.royal
+celestial.cosmetics.leavemessage.royal
 celestial.cosmetics.chatemoji.smile
 celestial.cosmetics.set.rainbow
 ```

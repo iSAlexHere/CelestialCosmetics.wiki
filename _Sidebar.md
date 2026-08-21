@@ -15,6 +15,7 @@
 - [Rank Backgrounds](Rank-Backgrounds)
 - [Glows](Glows)
 - [Join Messages](Join-Messages)
+- [Leave Messages](Leave-Messages)
 - [Chat Emojis](Chat-Emojis)
 - [Sets](Sets)
 

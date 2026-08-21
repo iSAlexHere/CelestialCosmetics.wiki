@@ -1,6 +1,6 @@
 # Cosmetic Types
 
-CelestialCosmetics has **10 cosmetic categories** (plus [Sets](Sets), which bundle them). Each is defined in its own file and can be toggled on/off in `config.yml` under `categories-enabled`.
+CelestialCosmetics has **11 cosmetic categories** (plus [Sets](Sets), which bundle them). Each is defined in its own file and can be toggled on/off in `config.yml` under `categories-enabled`.
 
 | Type | `<type>` id | What it does | Page |
 |---|---|---|---|
@@ -13,6 +13,7 @@ CelestialCosmetics has **10 cosmetic categories** (plus [Sets](Sets), which bund
 | Emoji | `emoji` | A glyph shown after the tag | this page |
 | Glow | `glow` | A colored glowing outline | [Glows](Glows) |
 | Join Message | `joinmessage` | A custom styled join broadcast | [Join Messages](Join-Messages) |
+| Leave Message | `leavemessage` | A custom styled leave broadcast | [Leave Messages](Leave-Messages) |
 | Chat Emoji | `chatemoji` | `:shortcode:` glyphs typed inline in chat | [Chat Emojis](Chat-Emojis) |
 
 Every cosmetic is a real, **stackable, ownable** item — see [Vault & Trading](Vault-and-Trading).
@@ -77,9 +78,9 @@ emojis:
 
 These two power the layered rank display. The **effect** (`rankcolor`) is a color/shader code; the **background** (`rankbg`) is the plate image it tints. Full docs: **[The Rank System](Rank-System)** and **[Rank Backgrounds](Rank-Backgrounds)**.
 
-## Glow / Join Message / Chat Emoji
+## Glow / Join Message / Leave Message / Chat Emoji
 
-Each has its own page: **[Glows](Glows)**, **[Join Messages](Join-Messages)**, **[Chat Emojis](Chat-Emojis)**.
+Each has its own page: **[Glows](Glows)**, **[Join Messages](Join-Messages)**, **[Leave Messages](Leave-Messages)**, **[Chat Emojis](Chat-Emojis)**.
 
 ## Rebirth Color
 

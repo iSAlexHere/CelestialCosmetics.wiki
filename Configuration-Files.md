@@ -16,9 +16,10 @@ All files live in `plugins/CelestialCosmetics/` and are merged into a single con
 | `emojis.yml` | All Emoji cosmetics (glyph shown after the tag) |
 | `glows.yml` | All Glow cosmetics (colored player outline) — see [Glows](Glows.md) |
 | `joinmessages.yml` | All custom Join Message cosmetics — see [Join Messages](Join-Messages.md) |
+| `leavemessages.yml` | All custom Leave Message cosmetics — see [Leave Messages](Leave-Messages) |
 | `chatemojis.yml` | All Chat Emoji `:shortcode:` definitions — see [Chat Emojis](Chat-Emojis.md) |
 | `sets.yml` | All Sets (bundles of the above) |
-| `crates.yml` | All Crates and their reward tables, including pity and daily-key settings |
+| `crates.yml` | All Crates and their reward tables, including pity, daily-key settings, and default block locations |
 | `messages.yml` | Every player-facing message, plus configurable GUI lore templates |
 
 ## Editing Safely
@@ -53,12 +54,16 @@ economy:
 rebirth-source-placeholder: "%eddungeons_leveling_level_rebirth_formatted%"
 chatcolor-default: "&f"
 namecolor-default: "&f"
+
+crate-holograms:          # floating Limited/Normal label over crate blocks
+  enabled: true            # requires FancyHolograms; see Crates
 ```
 
 Full breakdown of the `menu` section: [GUI Customization](GUI-Customization).
 Full breakdown of `storage`: [Network Sync](Network-Sync).
 Full breakdown of `economy`: [Economy Integration](Economy-Integration).
 Full breakdown of the rank config: [The Rank System](Rank-System).
+Full breakdown of `crate-holograms` and default block locations: [Crates](Crates.md#default-block-locations-config).
 
 ## Anatomy of a Single Cosmetic Entry
 

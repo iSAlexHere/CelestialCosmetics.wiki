@@ -22,7 +22,7 @@ Welcome to the complete documentation for **CelestialCosmetics** — a full cosm
 - [The Rank System](Rank-System) — effect + background + text, per rank
 - [Rank Backgrounds](Rank-Backgrounds)
 - [Glows](Glows)
-- [Join Messages](Join-Messages)
+- [Join Messages](Join-Messages) · [Leave Messages](Leave-Messages)
 - [Chat Emojis](Chat-Emojis)
 - [Sets](Sets)
 
@@ -59,6 +59,6 @@ With **MySQL storage**, a player's whole cosmetic profile — owned cosmetics, e
 | **Java** | **17+** |
 | **Clients** | any version via ViaVersion / ViaBackwards |
 | **Required** | PlaceholderAPI, LuckPerms |
-| **Optional** | MySQL (network), PacketEvents (glow+TAB), a currency plugin, ItemsAdder/Oraxen/Nexo |
+| **Optional** | MySQL (network), PacketEvents (glow+TAB), FancyHolograms (crate labels), a currency plugin, ItemsAdder/Oraxen/Nexo |
 
 See [Compatibility](Compatibility) for details. Bukkit/Spigot are **not** supported — Paper only.

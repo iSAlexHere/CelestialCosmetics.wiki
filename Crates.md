@@ -156,6 +156,55 @@ Place any block in the world — a chest, ender chest, shulker box, or a custom 
 - **Left-click** the block → opens the rewards preview.
 - Linked blocks are **protected from being broken** until explicitly unlinked with `removeblock`.
 
+### Default block locations (config)
+
+Instead of (or alongside) linking blocks by hand, a crate can declare its own default location(s) directly in `crates.yml`. They're auto-linked every time the server starts or you `/cosmetics reload` — no clicking required:
+
+```yaml
+crates:
+  celestial:
+    blocks:
+      - { world: world, x: 100, y: 65, z: 200 }
+      - "world;-50;70;12"        # shorthand string form also accepted
+```
+
+This is **additive only** — removing an entry from `blocks:` later does **not** un-link the physical block; use `/cosmetics crate removeblock` for that. Manually-linked blocks (via `/cosmetics crate setblock`) and config-declared ones coexist fine; a crate can have both.
+
+### Hologram label (FancyHolograms)
+
+If **[FancyHolograms](https://modrinth.com/plugin/fancyholograms)** is installed, every linked crate block — config-declared or manually set — gets a small floating label above it, created/updated automatically (no extra setup):
+
+```
+Celestial Crate
+LIMITED Cosmetics Crate
+```
+
+Whether a crate shows as **Limited** or **Normal** is auto-detected from its rewards: any reward with a global `stock` cap makes the crate Limited. Override it explicitly, or turn the label off for one crate, with:
+
+```yaml
+crates:
+  celestial:
+    hologram:
+      limited: true    # force Limited/Normal instead of auto-detecting
+      enabled: false   # hide the label just for this crate
+```
+
+Global appearance (text templates, height above the block, on/off switch) lives in `config.yml` under `crate-holograms:`:
+
+```yaml
+crate-holograms:
+  enabled: true
+  height-offset: 1.6
+  lines-normal:
+    - '&f{crate}'
+    - '&7Cosmetics Crate'
+  lines-limited:
+    - '&f{crate}'
+    - '&c&lLIMITED &7Cosmetics Crate'
+```
+
+`{crate}` is replaced with the crate's `display` name. Without FancyHolograms installed, this section is simply ignored — the physical block still works normally, just without the floating label.
+
 ## Full Command Reference
 
 ```

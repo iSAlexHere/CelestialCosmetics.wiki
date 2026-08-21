@@ -56,6 +56,17 @@ Those need an **ItemsAdder** (or compatible) resource pack loaded on the client.
 
 Check `categories-enabled` in `config.yml` — a disabled category is hidden everywhere.
 
+## No hologram appears above my crate block
+
+- **FancyHolograms isn't installed or isn't enabled.** The label needs [FancyHolograms](https://modrinth.com/plugin/fancyholograms) specifically — other hologram plugins aren't hooked into (yet).
+- Check `crate-holograms.enabled: true` in `config.yml`, and that the crate doesn't have `hologram.enabled: false` set for itself in `crates.yml`.
+- Make sure the block is actually **linked** — `/cosmetics crate blocks` lists every linked location. A block declared in `crates.<id>.blocks` only gets linked after a restart or `/cosmetics reload`.
+- The label sits `crate-holograms.height-offset` blocks above the block's centre (1.6 by default) — check you're not just looking past it.
+
+## My crate never shows as "Limited"
+
+Limited is auto-detected: at least one reward needs a `stock:` cap (a shorthand like `tag:fire:5:10` or a map entry with `stock: 10`). If every reward is unlimited, the crate is Normal by design. Force it explicitly with `hologram.limited: true` in that crate's config if you want the label regardless. See [Crates](Crates.md#hologram-label-fancyholograms).
+
 ---
 
 Back to [Home](Home)

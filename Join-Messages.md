@@ -42,6 +42,10 @@ The shipped `joinmessages.yml` includes **150+ ready-made entrances** — season
 - **Players:** open `/cosmetics`, pick the Join Message category, click one you own.
 - **Admins:** `/cosmetics set <player> joinmessage <id>` / `/cosmetics clear <player> joinmessage`.
 
+## See also
+
+[Leave Messages](Leave-Messages) — the same mechanic, mirrored onto the player leaving instead of joining.
+
 ---
 
-Next: [Chat Emojis](Chat-Emojis.md)
+Next: [Leave Messages](Leave-Messages) · [Chat Emojis](Chat-Emojis.md)
