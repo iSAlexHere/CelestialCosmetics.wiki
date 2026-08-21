@@ -9,6 +9,7 @@ All files live in `plugins/CelestialCosmetics/` and are merged into a single con
 | `config.yml` | General settings: **storage (SQLite/MySQL)**, menu layout, economy, category toggles, rank-defaults, color fallbacks |
 | `tags.yml` | All Tag cosmetics |
 | `rebirth.yml` | All Rebirth Color styles |
+| `customstat1.yml` / `2` / `3` | The 3 Custom Stat slots — same shape as `rebirth.yml`, each pointed at its own placeholder |
 | `namecolors.yml` | All Name Color cosmetics |
 | `chatcolors.yml` | All Chat Color cosmetics |
 | `rankcolors.yml` | Rank **Effects** + the whole [Rank System](Rank-System) config (ranks, weight, template, offsets) |

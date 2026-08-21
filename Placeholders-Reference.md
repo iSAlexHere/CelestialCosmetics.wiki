@@ -9,6 +9,9 @@ CelestialCosmetics registers a PlaceholderAPI expansion under the identifier `ce
 | `%celestial_namecolor%` | Equipped Name Color code (falls back to `namecolor-default`) |
 | `%celestial_chatcolor%` | Equipped Chat Color code (falls back to `chatcolor-default`) |
 | `%celestial_rebirth%` | Fully styled rebirth/prestige display (falls back to `rebirth-default-style`, then the raw source value) |
+| `%celestial_customstat1%` | Same as `%celestial_rebirth%`, but for the Custom Stat 1 slot (own placeholder, own styles — empty until configured) |
+| `%celestial_customstat2%` | Same idea, Custom Stat 2 slot |
+| `%celestial_customstat3%` | Same idea, Custom Stat 3 slot |
 | `%celestial_rank%` | Full rank image for **chat** (`{effect}{background}:offset:{text}`) |
 | `%celestial_rank_tab%` | Same rank image for **TAB** (uses `%img_offset_-N%`) |
 | `%celestial_rankname%` | Plain rank name, no color |

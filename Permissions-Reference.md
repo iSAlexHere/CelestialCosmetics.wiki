@@ -17,6 +17,7 @@ celestial.cosmetics.<type>.<id>
 Examples:
 ```
 celestial.cosmetics.tag.dragon
+celestial.cosmetics.customstat1.rankup_simple
 celestial.cosmetics.namecolor.gold
 celestial.cosmetics.chatcolor.aqua
 celestial.cosmetics.rankcolor.gold        # rank effect

@@ -27,7 +27,7 @@ Base command: `/cosmetics` (aliases: `/cosmetic`, `/ccos`)
 
 ## Cosmetic Types (used as `<type>` in commands)
 
-`tag` · `rebirth` · `namecolor` · `rankcolor` · `rankbg` · `chatcolor` · `emoji` · `glow` · `joinmessage` · `leavemessage` · `chatemoji` · `set`
+`tag` · `rebirth` · `customstat1` · `customstat2` · `customstat3` · `namecolor` · `rankcolor` · `rankbg` · `chatcolor` · `emoji` · `glow` · `joinmessage` · `leavemessage` · `chatemoji` · `set`
 
 ## Player Commands vs. Admin Commands
 

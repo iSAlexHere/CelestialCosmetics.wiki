@@ -1,11 +1,12 @@
 # Cosmetic Types
 
-CelestialCosmetics has **11 cosmetic categories** (plus [Sets](Sets), which bundle them). Each is defined in its own file and can be toggled on/off in `config.yml` under `categories-enabled`.
+CelestialCosmetics has **14 cosmetic categories** (plus [Sets](Sets), which bundle them). Each is defined in its own file and can be toggled on/off in `config.yml` under `categories-enabled`.
 
 | Type | `<type>` id | What it does | Page |
 |---|---|---|---|
 | Tag | `tag` | Chat tag next to the name | this page |
 | Rebirth Color | `rebirth` | Styles a dynamic prestige/level value | this page |
+| Custom Stat 1/2/3 | `customstat1`/`2`/`3` | Same as Rebirth, but pointed at **any** placeholder you choose | this page |
 | Name Color | `namecolor` | Colors the player's name | this page |
 | Rank Effect | `rankcolor` | The color/effect applied to the rank background | [Rank System](Rank-System) |
 | Rank Background | `rankbg` | The plate image behind the rank | [Rank Backgrounds](Rank-Backgrounds) |
@@ -100,6 +101,41 @@ rebirth-styles:
 ```
 
 Set the source in `config.yml` (`rebirth-source-placeholder`). Exposed via `%celestial_rebirth%`.
+
+## Custom Stat 1 / 2 / 3
+
+Three extra slots that work **exactly like Rebirth Color** — same prefix/text/suffix/gradient/bold styling, same in-game creation wizard, same rank-default support — but each one is pointed at **whatever placeholder you configure**, independently. They ship completely empty on purpose: nothing shows up until you set a source placeholder for a slot.
+
+Use these when you have a **second (or third) progression stat** you want displayed alongside Rebirth — for example a rankup/prestige value from a different plugin.
+
+```yaml
+# config.yml
+customstat1-enabled: true
+customstat1-source-placeholder: '%pinnaprison_leveling_balance_rankup%'
+customstat1-default-style: rankup_simple
+```
+
+```yaml
+# cosmetics/customstat1.yml
+customstat1-styles:
+  rankup_simple:
+    display: '&bRankup'
+    icon: EMERALD
+    permission: celestial.cosmetics.customstat1.rankup_simple
+    prefix: '&b['
+    text: '{value}'              # {value} = the resolved source placeholder
+    suffix: '&b]'
+```
+
+Exposed via `%celestial_customstat1%` (and `2`/`3`) — place it anywhere in your chat format, e.g. right after `%celestial_rebirth%`:
+
+```yaml
+"%celestial_rebirth% %celestial_customstat1% %celestial_namecolor%{name} ..."
+```
+
+Each slot has its own `categories-enabled.customstatN`, `customstatN-enabled` (legacy-style toggle, same pattern as `rebirth-enabled`), `customstatN-source-placeholder`, and `customstatN-default-style`. Config file: `cosmetics/customstatN.yml`, same shape as `rebirth.yml`.
+
+> **Not unlimited.** These are 3 fixed slots, not a dynamic/unlimited system — the underlying storage keeps one equipped selection per cosmetic type, so a true "unlimited custom placeholders" system would need a deeper data-layer change. 3 slots comfortably covers a second and third progression stat with room to spare.
 
 ## Icons: Custom Model Data & Player Heads
 
