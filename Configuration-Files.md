@@ -1,25 +1,46 @@
 # Configuration Files Overview
 
-CelestialCosmetics splits its configuration across **several files** instead of one giant `config.yml`. This keeps each concern isolated and makes it far easier to manage a server with hundreds of cosmetics.
+CelestialCosmetics splits its configuration across **several files, organised into folders** instead of one giant `config.yml`. This keeps each concern isolated and makes it far easier to manage a server with hundreds of cosmetics.
 
-All files live in `plugins/CelestialCosmetics/` and are merged into a single configuration in memory at startup — you can reference values across files (e.g. a set in `sets.yml` referencing a tag defined in `tags.yml`) with no extra syntax.
+Everything lives under `plugins/CelestialCosmetics/` and is merged into a single configuration in memory at startup — you can reference values across files (e.g. a set in `sets.yml` referencing a tag defined in `cosmetics/tags.yml`) with no extra syntax.
+
+```
+plugins/CelestialCosmetics/
+├── config.yml
+├── crates.yml
+├── messages.yml
+└── cosmetics/
+    ├── tags.yml
+    ├── rebirth.yml
+    ├── customstat1.yml / customstat2.yml / customstat3.yml
+    ├── namecolors.yml
+    ├── chatcolors.yml
+    ├── rankcolors.yml
+    ├── rank-backgrounds.yml
+    ├── emojis.yml
+    ├── glows.yml
+    ├── joinmessages.yml
+    ├── leavemessages.yml
+    ├── chatemojis.yml
+    └── sets.yml
+```
 
 | File | Contains |
 |---|---|
 | `config.yml` | General settings: **storage (SQLite/MySQL)**, menu layout, economy, category toggles, rank-defaults, color fallbacks |
-| `tags.yml` | All Tag cosmetics |
-| `rebirth.yml` | All Rebirth Color styles |
-| `customstat1.yml` / `2` / `3` | The 3 Custom Stat slots — same shape as `rebirth.yml`, each pointed at its own placeholder |
-| `namecolors.yml` | All Name Color cosmetics |
-| `chatcolors.yml` | All Chat Color cosmetics |
-| `rankcolors.yml` | Rank **Effects** + the whole [Rank System](Rank-System) config (ranks, weight, template, offsets) |
-| `rank-backgrounds.yml` | Rank **Background** plates — see [Rank Backgrounds](Rank-Backgrounds) |
-| `emojis.yml` | All Emoji cosmetics (glyph shown after the tag) |
-| `glows.yml` | All Glow cosmetics (colored player outline) — see [Glows](Glows.md) |
-| `joinmessages.yml` | All custom Join Message cosmetics — see [Join Messages](Join-Messages.md) |
-| `leavemessages.yml` | All custom Leave Message cosmetics — see [Leave Messages](Leave-Messages) |
-| `chatemojis.yml` | All Chat Emoji `:shortcode:` definitions — see [Chat Emojis](Chat-Emojis.md) |
-| `sets.yml` | All Sets (bundles of the above) |
+| `cosmetics/tags.yml` | All Tag cosmetics |
+| `cosmetics/rebirth.yml` | All Rebirth Color styles |
+| `cosmetics/customstat1.yml` / `2` / `3` | The 3 Custom Stat slots — same shape as `rebirth.yml`, each pointed at its own placeholder |
+| `cosmetics/namecolors.yml` | All Name Color cosmetics |
+| `cosmetics/chatcolors.yml` | All Chat Color cosmetics |
+| `cosmetics/rankcolors.yml` | Rank **Effects** + the whole [Rank System](Rank-System) config (ranks, weight, template, offsets) |
+| `cosmetics/rank-backgrounds.yml` | Rank **Background** plates — see [Rank Backgrounds](Rank-Backgrounds) |
+| `cosmetics/emojis.yml` | All Emoji cosmetics (glyph shown after the tag) |
+| `cosmetics/glows.yml` | All Glow cosmetics (colored player outline) — see [Glows](Glows.md) |
+| `cosmetics/joinmessages.yml` | All custom Join Message cosmetics — see [Join Messages](Join-Messages.md) |
+| `cosmetics/leavemessages.yml` | All custom Leave Message cosmetics — see [Leave Messages](Leave-Messages) |
+| `cosmetics/chatemojis.yml` | All Chat Emoji `:shortcode:` definitions — see [Chat Emojis](Chat-Emojis.md) |
+| `cosmetics/sets.yml` | All Sets (bundles of the above) |
 | `crates.yml` | All Crates and their reward tables, including pity, daily-key settings, and default block locations |
 | `messages.yml` | Every player-facing message, plus configurable GUI lore templates |
 
@@ -31,7 +52,12 @@ All files live in `plugins/CelestialCosmetics/` and are merged into a single con
 
 ## Automatic Migration
 
-If you're upgrading from a version that used a single `config.yml`, the plugin detects the old format on first boot and automatically splits it into the separate files above, preserving all your existing cosmetics. A confirmation is printed to console. **Back up `config.yml` before upgrading regardless** — see [Installation → Upgrading](Installation.md#upgrading).
+Two migrations happen automatically on startup, no action needed:
+
+1. **Single-file → multi-file.** If you're upgrading from a version that used one big `config.yml`, the plugin splits it into the separate files above, preserving all your existing cosmetics.
+2. **Flat → folders (since 4.15.0).** If you're upgrading from a version where every `*.yml` sat directly in `plugins/CelestialCosmetics/` (the pre-4.15 layout), each cosmetic file is **moved** into `cosmetics/` — a plain file rename, so your comments and formatting are preserved exactly, nothing is re-parsed or rewritten. `crates.yml` and `messages.yml` were already in the right place and aren't touched.
+
+A confirmation is printed to console either way. **Back up the plugin folder before upgrading regardless.**
 
 ## The `config.yml` General Settings
 
