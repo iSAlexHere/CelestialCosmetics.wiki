@@ -7,6 +7,7 @@ CelestialCosmetics registers a PlaceholderAPI expansion under the identifier `ce
 | `%celestial_tag%` | Equipped Tag value (empty if none) |
 | `%celestial_emoji%` | Equipped Emoji, prefixed with a space (empty if none) |
 | `%celestial_namecolor%` | Equipped Name Color code (falls back to `namecolor-default`) |
+| `%celestial_namecolor_legacy%` | Same, but snapped to the nearest of the 16 legacy colors as a plain `&x` code — see [below](#namecolor_legacy-and-the-overhead-nametag) |
 | `%celestial_chatcolor%` | Equipped Chat Color code (falls back to `chatcolor-default`) |
 | `%celestial_rebirth%` | Fully styled rebirth/prestige display (falls back to `rebirth-default-style`, then the raw source value) |
 | `%celestial_customstat1%` | Same as `%celestial_rebirth%`, but for the Custom Stat 1 slot (own placeholder, own styles — empty until configured) |
@@ -34,12 +35,21 @@ All placeholders resolve through [rank defaults](Rank-System) automatically — 
 Use the dedicated **`%celestial_rank_tab%`** in TAB (not `%celestial_rank%`), because TAB resolves the `%img_offset%` form of the offset:
 
 ```yaml
-# TAB groups.yml / config
+# TAB groups.yml
 tabprefix: "%celestial_rank_tab% "
 customtabname: "%celestial_namecolor%%player%"
+tagprefix: "%celestial_rank_tab% %celestial_namecolor_legacy%"
 ```
 
 Enable TAB's **nested placeholder support** so the inner `%img_offset_-N%` resolves. Also make sure `placeholder-support` is on for `%celestial_rebirth%`, which resolves another placeholder internally.
+
+Note `tagprefix` (the overhead nametag) uses `%celestial_namecolor_legacy%`, not the plain hex one — see why right below.
+
+### `%celestial_namecolor_legacy%` and the overhead nametag
+
+Minecraft's real overhead nametag (the text floating above a player's head) can **only** render one of the 16 legacy colors — a hard client limitation that applies no matter which plugin builds it, TAB included. Feeding it `%celestial_namecolor%` (arbitrary hex) silently fails to apply any color there, even though the exact same hex works fine in chat, the tablist, and menus.
+
+`%celestial_namecolor_legacy%` rounds the player's equipped Name Color to whichever of the 16 legacy colors is closest, so it's safe to use anywhere a scoreboard team's color field is involved (a nametag plugin's `tagprefix`, or anything else building on vanilla teams). Everywhere else — chat, tablist, GUIs — keep using the full-color `%celestial_namecolor%`.
 
 ## Chat vs TAB offset — why two placeholders
 

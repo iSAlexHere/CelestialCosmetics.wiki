@@ -51,9 +51,11 @@ Equipping applies the outline immediately; clearing removes it immediately. The 
 
 ## Glow + TAB (PacketEvents)
 
-The glow color comes from the player's **scoreboard team**, and nametag plugins like **TAB** manage that same team — a player can only be in one team, so TAB overrides the color and the glow turns **white**.
+The glow color comes from the player's **scoreboard team**, and nametag plugins like **TAB** manage that same team — a player can only be in one team, so without help TAB overrides the color and the glow turns **white**.
 
-**Fix:** install **[PacketEvents](https://modrinth.com/plugin/packetevents)**. When present, the plugin intercepts outgoing team packets and forces the glow color even while TAB runs (console shows `Glow: PacketEvents hook active`). Without PacketEvents it falls back to Bukkit teams (works on servers without TAB).
+**Fix:** install **[PacketEvents](https://modrinth.com/plugin/packetevents)**. When present, the plugin intercepts outgoing team packets and forces the glow color even while TAB runs (console shows `Glow: PacketEvents hook active`) — **without ever touching who owns the team**. TAB keeps full control of the player's actual team membership (sorting, collision, nametag, rank badge/prefix all keep working exactly as TAB set them up); we only repaint the color field on the packets TAB itself sends. Without PacketEvents, the plugin falls back to putting the player in its own team directly — this still colors the glow, but on a server running TAB it costs the player their TAB-managed badge/prefix while glowing, since a player can only be in one team.
+
+Glow color changes apply **instantly** to every already-connected viewer — no need to reconnect to see a new color.
 
 > Because glow and nametag share the team color, coloring the glow can also color the player's nametag — that's a Minecraft limitation, not a bug.
 

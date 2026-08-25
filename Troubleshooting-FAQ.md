@@ -9,11 +9,19 @@
 
 ## Glow shows white / no color
 
-The glow color comes from the player's **scoreboard team**, and nametag plugins like **TAB** manage that same team — a player can only be in one team, so TAB overrides the color and the glow goes white.
+The glow color comes from the player's **scoreboard team**, and nametag plugins like **TAB** manage that same team — a player can only be in one team, so without help TAB overrides the color and the glow goes white.
 
-**Fix:** install **[PacketEvents](https://modrinth.com/plugin/packetevents)**. The plugin then intercepts team packets and forces the glow color even with TAB running (console shows `Glow: PacketEvents hook active`). Note: since glow and nametag share the team color, coloring the glow can also color the nametag.
+**Fix:** install **[PacketEvents](https://modrinth.com/plugin/packetevents)**. The plugin then intercepts team packets and forces the glow color even with TAB running (console shows `Glow: PacketEvents hook active`), **without taking over the team itself** — TAB keeps full control (sorting, collision, rank badge/prefix), we only repaint the color. Color changes apply instantly to everyone already online, no reconnect needed. Note: since glow and nametag share the team color, coloring the glow can also color the nametag.
 
 Also remember: **you can't see your own glow** in first person — check from another player or third person (F5).
+
+## The overhead nametag doesn't show my hex Name Color
+
+That's a Minecraft client limitation, not a bug: the real nametag above a player's head can only render one of the **16 legacy colors**, no matter which plugin builds it. Use `%celestial_namecolor_legacy%` (rounds to the nearest legacy color) wherever a nametag plugin's overhead-nametag field is involved, e.g. TAB's `tagprefix`. `%celestial_namecolor%` (full hex) keeps working everywhere else — chat, tablist, menus. See [Placeholders Reference](Placeholders-Reference#namecolor_legacy-and-the-overhead-nametag).
+
+## No join/leave message shows at all
+
+Working as intended — [Join Messages](Join-Messages) and [Leave Messages](Leave-Messages) are **opt-in only**. A player with nothing equipped joins/leaves in complete silence, with no vanilla fallback text. Only players who actually equipped one of these cosmetics broadcast anything.
 
 ## The rank offset (`:offset_-40:`) shows literally in TAB
 

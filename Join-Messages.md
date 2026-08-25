@@ -2,7 +2,9 @@
 
 A **Join Message** is a custom, styled line broadcast in chat when the player joins the server. It's a full cosmetic type — owned in the vault and equipped from `/cosmetics`.
 
-If a player has one equipped, it **replaces** the normal join broadcast. If they have nothing equipped, the vanilla (or other plugin's) join message is used exactly as before — the plugin only steps in when there's something to show.
+Join Messages are **opt-in only**. If a player has one equipped, it **replaces** the normal join broadcast. If they have nothing equipped, the player joins in complete silence — no vanilla "X joined the game" text, no filler message, nothing. Only players who actually equipped a Join Message cosmetic broadcast anything.
+
+Delivery bypasses `bukkit.broadcast.user` entirely (the message is sent directly to every online player), so it reaches everyone even on servers whose permission plugin locks that permission down to OPs.
 
 ## Configuration (`joinmessages.yml`)
 
