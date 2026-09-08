@@ -13,6 +13,8 @@ The glow color comes from the player's **scoreboard team**, and nametag plugins 
 
 **Fix:** install **[PacketEvents](https://modrinth.com/plugin/packetevents)**. The plugin then intercepts team packets and forces the glow color even with TAB running (console shows `Glow: PacketEvents hook active`), **without taking over the team itself**. TAB keeps full control (sorting, collision, rank badge/prefix), we only repaint the color. Color changes apply instantly to everyone already online, no reconnect needed. Note: since glow and nametag share the team color, coloring the glow can also color the nametag.
 
+**Still inconsistent with PacketEvents installed?** Check what's in TAB's `groups.yml`. Including `%celestial_namecolor%` directly in `tagprefix`, ahead of `%celestial_rank_tab%`, has been confirmed to make the color hold reliably in every case. See [Glows](Glows.md#making-it-reliable-on-every-tab-config) for the exact config.
+
 Also remember: **you can't see your own glow** in first person, so check from another player or third person (F5).
 
 ## The overhead nametag doesn't show my hex Name Color

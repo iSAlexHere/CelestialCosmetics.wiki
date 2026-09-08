@@ -59,6 +59,20 @@ Glow color changes apply **instantly** to every already-connected viewer, with n
 
 > Because glow and nametag share the team color, coloring the glow can also color the player's nametag. That's a Minecraft limitation, not a bug.
 
+### Making it reliable on every TAB config
+
+PacketEvents is the fix, but how reliably it repaints the color can depend on what else is in TAB's `groups.yml`. One config confirmed to keep the glow color consistent in every case includes `%celestial_namecolor%` directly in `tagprefix`, ahead of `%celestial_rank_tab%`:
+
+```yaml
+# TAB groups.yml
+_DEFAULT_:
+  tabprefix: '%celestial_rank_tab% '
+  customtabname: "%celestial_namecolor%%player%"
+  tagprefix: '%celestial_namecolor%%celestial_rank_tab% '
+```
+
+Note this uses the full-hex `%celestial_namecolor%` in `tagprefix`, not `%celestial_namecolor_legacy%`. That means the Name Color itself still won't render correctly on the overhead nametag (see the legacy-color limit on [Placeholders Reference](Placeholders-Reference.md#namecolor_legacy-and-the-overhead-nametag) if that matters to you), but its presence there is what makes the glow color hold reliably.
+
 ## Notes
 
 - **You can't see your own glow** in first person, so check from another player or third person (F5).
