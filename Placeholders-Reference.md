@@ -24,6 +24,22 @@ CelestialCosmetics registers a PlaceholderAPI expansion under the identifier `ce
 
 All placeholders resolve through [rank defaults](Rank-System) automatically, so you never need to null-check them in your chat format.
 
+## Embedding font-glyph placeholders in a cosmetic's value <sup>(since 4.18.1)</sup>
+
+`tag`, `emoji`, `namecolor`, `chatcolor`, `rankcolor`, `rankbg`, `rebirth`, and `customstat1/2/3` all resolve any PlaceholderAPI placeholder you embed directly in that cosmetic's `value:` (or, for rebirth/custom stats, its `prefix:`/`suffix:`) before returning it. That means an ItemsAdder offset like `%img_offset_-40%` or an Oraxen/Nexo glyph shift like `%oraxen_shift_15%` typed straight into a tag or emoji's `value:` renders correctly, without needing the plugin that composes your final chat line (AlonsoChat, EssentialsX, vanilla, whatever) to also support "nested placeholders" itself.
+
+```yaml
+# tags.yml
+tags:
+  aligned:
+    display: "&6Aligned Tag"
+    value: "%oraxen_shift_15%[&6TAG&f]%oraxen_neg_shift_15%"
+    icon: NAME_TAG
+    permission: celestial.cosmetics.tag.aligned
+```
+
+If a placeholder embedded this way still shows as literal text instead of resolving, first confirm it works on its own with `/papi parse <player> %oraxen_shift_15%`. If that resolves fine but it still doesn't inside the cosmetic, make sure you're on **4.18.1+**.
+
 ## Chat format example
 
 ```yaml
