@@ -61,17 +61,29 @@ Glow color changes apply **instantly** to every already-connected viewer, with n
 
 ### Making it reliable on every TAB config
 
-PacketEvents is the fix, but how reliably it repaints the color can depend on what else is in TAB's `groups.yml`. One config confirmed to keep the glow color consistent in every case includes `%celestial_namecolor%` directly in `tagprefix`, ahead of `%celestial_rank_tab%`:
+PacketEvents is the fix, but how reliably it repaints the color can depend on what else is in TAB's `groups.yml`. This exact combination was confirmed **not** to keep the glow color reliable, even with PacketEvents installed:
 
 ```yaml
-# TAB groups.yml
+# TAB groups.yml - confirmed unreliable, even with PacketEvents installed
+_DEFAULT_:
+  tabprefix: '%celestial_rank_tab% '
+  tagprefix: '%celestial_rank_tab% %celestial_namecolor_legacy%'
+  customtabname: "%celestial_namecolor%%player%"
+```
+
+Swapping `tagprefix` to put `%celestial_namecolor%` **first**, ahead of `%celestial_rank_tab%`, and dropping the `_legacy` variant there, fixed it in every case:
+
+```yaml
+# TAB groups.yml - confirmed reliable
 _DEFAULT_:
   tabprefix: '%celestial_rank_tab% '
   customtabname: "%celestial_namecolor%%player%"
   tagprefix: '%celestial_namecolor%%celestial_rank_tab% '
 ```
 
-Note this uses the full-hex `%celestial_namecolor%` in `tagprefix`, not `%celestial_namecolor_legacy%`. That means the Name Color itself still won't render correctly on the overhead nametag (see the legacy-color limit on [Placeholders Reference](Placeholders-Reference.md#namecolor_legacy-and-the-overhead-nametag) if that matters to you), but its presence there is what makes the glow color hold reliably.
+Apply the same `tagprefix` order to every group in `groups.yml`, not just `_DEFAULT_`.
+
+Note this uses the full-hex `%celestial_namecolor%` in `tagprefix`, not `%celestial_namecolor_legacy%`. That means the Name Color itself still won't render correctly on the overhead nametag (see the legacy-color limit on [Placeholders Reference](Placeholders-Reference.md#namecolor_legacy-and-the-overhead-nametag) if that matters to you), but its presence there, in that order, is what makes the glow color hold reliably.
 
 ## Notes
 
