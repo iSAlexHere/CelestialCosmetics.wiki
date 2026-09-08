@@ -28,6 +28,8 @@ All placeholders resolve through [rank defaults](Rank-System) automatically, so 
 
 `tag`, `emoji`, `namecolor`, `chatcolor`, `rankcolor`, `rankbg`, `rebirth`, and `customstat1/2/3` all resolve any PlaceholderAPI placeholder you embed directly in that cosmetic's `value:` (or, for rebirth/custom stats, its `prefix:`/`suffix:`) before returning it. That means an ItemsAdder offset like `%img_offset_-40%` or an Oraxen/Nexo glyph shift like `%oraxen_shift_15%` typed straight into a tag or emoji's `value:` renders correctly, without needing the plugin that composes your final chat line (AlonsoChat, EssentialsX, vanilla, whatever) to also support "nested placeholders" itself.
 
+This also covers `%celestial_rank%` and `%celestial_rank_tab%`: if you embed a glyph placeholder inside the equipped Rank Effect's or Rank Background's `value:` in `rankcolors.yml`/`rank-backgrounds.yml`, it resolves the same way once composed into the full rank image.
+
 ```yaml
 # tags.yml
 tags:
