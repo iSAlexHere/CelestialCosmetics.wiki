@@ -42,4 +42,4 @@ In the [Crates](Crates.md) rewards preview, sets show a live composed preview li
 
 ---
 
-Next: [Rank Defaults](Rank-Defaults.md)
+Next: [Vault & Trading](Vault-and-Trading.md)
