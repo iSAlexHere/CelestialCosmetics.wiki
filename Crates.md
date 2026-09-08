@@ -17,7 +17,7 @@ crates:
     display: "&#F0F43CCelestial Crate"
     icon: ENDER_CHEST
     price: 0                # 0 = key-only, no currency purchase option
-    always-open: false       # seasonal — admin controls the open window
+    always-open: false       # seasonal, admin controls the open window
     rewards:
       - type: set
         id: rainbow
@@ -62,9 +62,9 @@ Two equivalent formats:
 
 ### Global Stock
 
-`stock: N` makes a reward **globally limited across the entire server** — once N players have won it (tracked in SQLite, claimed atomically so simultaneous crate openings can never both win the last copy), it disappears from the pool and shows **SOLD OUT** in the preview. Omit `stock` (or set it to a shorthand string without a 4th value) for unlimited rewards.
+`stock: N` makes a reward **globally limited across the entire server**. Once N players have won it (tracked in SQLite, claimed atomically so simultaneous crate openings can never both win the last copy), it disappears from the pool and shows **SOLD OUT** in the preview. Omit `stock` (or set it to a shorthand string without a 4th value) for unlimited rewards.
 
-`broadcast: true` announces server-wide the first time a reward is won (not on repeat wins, since cosmetics are stackable and repeats are normal — see [Vault & Trading](Vault-and-Trading.md)).
+`broadcast: true` announces server-wide the first time a reward is won, not on repeat wins, since cosmetics are stackable and repeats are normal. See [Vault & Trading](Vault-and-Trading.md).
 
 ## Pity / Guaranteed Luck
 
@@ -81,7 +81,7 @@ crates:
         pity: true              # this reward counts toward the pity guarantee
 ```
 
-If a player opens the crate `pity-threshold` times **in a row without landing any `pity: true` reward**, the next open is **guaranteed** to give one of them (chosen among the pity-flagged rewards, respecting their relative weights). The counter is tracked per player per crate and resets the moment a pity reward is won — by luck or by the guarantee.
+If a player opens the crate `pity-threshold` times **in a row without landing any `pity: true` reward**, the next open is **guaranteed** to give one of them (chosen among the pity-flagged rewards, respecting their relative weights). The counter is tracked per player per crate and resets the moment a pity reward is won, whether by luck or by the guarantee.
 
 ```
 /cosmetics crate pity <player> <crate>          Show a player's current counter / threshold
@@ -108,9 +108,9 @@ With `daily: true`, every player receives `daily-keys` keys for that crate the f
 
 - **With a key:** consumes 1 key item, always free.
 - **By paying:** only available if `price > 0`; deducts currency, always with a confirmation prompt first.
-- Either way: a **CS:GO-style roulette animation** plays — a reel of possible prizes spins and decelerates onto the winning item, with building sound cues. The reward is already granted before the animation starts, so closing the menu early never costs you the prize.
+- Either way, a **CS:GO-style roulette animation** plays: a reel of possible prizes spins and decelerates onto the winning item, with building sound cues. The reward is already granted before the animation starts, so closing the menu early never costs you the prize.
 
-Every win — repeat or not — adds a real, stackable copy to the winner's vault (see [Vault & Trading](Vault-and-Trading.md)). There is no "you already own this" penalty and no currency substitute; duplicates are simply extra copies, ready to keep, trade, or sell.
+Every win, repeat or not, adds a real, stackable copy to the winner's vault (see [Vault & Trading](Vault-and-Trading.md)). There is no "you already own this" penalty and no currency substitute; duplicates are simply extra copies, ready to keep, trade, or sell.
 
 ## The Rewards Preview
 
@@ -143,7 +143,7 @@ Duration format accepts any combination of `d`/`h`/`m`/`s` (e.g. `3d12h`, `90m`)
 
 ## Physical Crate Blocks
 
-Place any block in the world — a chest, ender chest, shulker box, or a custom ItemsAdder/Oraxen/Nexo block — and link it to a crate:
+Place any block in the world, such as a chest, ender chest, shulker box, or a custom ItemsAdder/Oraxen/Nexo block, and link it to a crate:
 
 ```
 /cosmetics crate setblock <crate>            (then right-click the block)
@@ -152,13 +152,13 @@ Place any block in the world — a chest, ender chest, shulker box, or a custom 
 /cosmetics crate blocks                      (list every linked block and its coordinates)
 ```
 
-- **Right-click** the block → opens the crate (key or paid, same logic as the menu).
-- **Left-click** the block → opens the rewards preview.
+- **Right-click** the block to open the crate (key or paid, same logic as the menu).
+- **Left-click** the block to open the rewards preview.
 - Linked blocks are **protected from being broken** until explicitly unlinked with `removeblock`.
 
 ### Default block locations (config)
 
-Instead of (or alongside) linking blocks by hand, a crate can declare its own default location(s) directly in `crates.yml`. They're auto-linked every time the server starts or you `/cosmetics reload` — no clicking required:
+Instead of (or alongside) linking blocks by hand, a crate can declare its own default location(s) directly in `crates.yml`. They're auto-linked every time the server starts or you `/cosmetics reload`, so no clicking is required:
 
 ```yaml
 crates:
@@ -168,11 +168,11 @@ crates:
       - "world;-50;70;12"        # shorthand string form also accepted
 ```
 
-This is **additive only** — removing an entry from `blocks:` later does **not** un-link the physical block; use `/cosmetics crate removeblock` for that. Manually-linked blocks (via `/cosmetics crate setblock`) and config-declared ones coexist fine; a crate can have both.
+This is **additive only**. Removing an entry from `blocks:` later does **not** un-link the physical block; use `/cosmetics crate removeblock` for that. Manually-linked blocks (via `/cosmetics crate setblock`) and config-declared ones coexist fine; a crate can have both.
 
 ### Hologram label (FancyHolograms)
 
-If **[FancyHolograms](https://modrinth.com/plugin/fancyholograms)** is installed, every linked crate block — config-declared or manually set — gets a small floating label above it, created/updated automatically (no extra setup):
+If **[FancyHolograms](https://modrinth.com/plugin/fancyholograms)** is installed, every linked crate block, whether config-declared or manually set, gets a small floating label above it, created/updated automatically (no extra setup):
 
 ```
 Celestial Crate
@@ -203,7 +203,7 @@ crate-holograms:
     - '&c&lLIMITED &7Cosmetics Crate'
 ```
 
-`{crate}` is replaced with the crate's `display` name. Without FancyHolograms installed, this section is simply ignored — the physical block still works normally, just without the floating label.
+`{crate}` is replaced with the crate's `display` name. Without FancyHolograms installed, this section is simply ignored. The physical block still works normally, just without the floating label.
 
 ## Full Command Reference
 

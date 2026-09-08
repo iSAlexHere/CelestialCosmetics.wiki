@@ -32,7 +32,7 @@ Base command: `/cosmetics` (aliases: `/cosmetic`, `/ccos`)
 ## Player Commands vs. Admin Commands
 
 - **Player** (`celestial.cosmetics.use`, default `true`): opening menus, `search`, `daily`, `crate open`, `ah`, `sell`.
-- **Admin** (`celestial.cosmetics.admin`, default `op`): everything that targets another player or edits state — `give`, `set`, `extract`, `clear`, `reload`, and all `crate` sub-commands except `open`.
+- **Admin** (`celestial.cosmetics.admin`, default `op`): everything that targets another player or edits state, meaning `give`, `set`, `extract`, `clear`, `reload`, and all `crate` sub-commands except `open`.
 
 Tab-completion for `<type>` and `<id>` is available to admins on the `give`/`set`/`clear`/`extract` commands.
 

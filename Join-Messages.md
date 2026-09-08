@@ -1,8 +1,8 @@
 # Join Messages
 
-A **Join Message** is a custom, styled line broadcast in chat when the player joins the server. It's a full cosmetic type — owned in the vault and equipped from `/cosmetics`.
+A **Join Message** is a custom, styled line broadcast in chat when the player joins the server. It's a full cosmetic type, owned in the vault and equipped from `/cosmetics`.
 
-Join Messages are **opt-in only**. If a player has one equipped, it **replaces** the normal join broadcast. If they have nothing equipped, the player joins in complete silence — no vanilla "X joined the game" text, no filler message, nothing. Only players who actually equipped a Join Message cosmetic broadcast anything.
+Join Messages are **opt-in only**. If a player has one equipped, it **replaces** the normal join broadcast. If they have nothing equipped, the player joins in complete silence, with no vanilla "X joined the game" text, no filler message, nothing. Only players who actually equipped a Join Message cosmetic broadcast anything.
 
 Delivery bypasses `bukkit.broadcast.user` entirely (the message is sent directly to every online player), so it reaches everyone even on servers whose permission plugin locks that permission down to OPs.
 
@@ -35,9 +35,9 @@ Use `{player}` anywhere in `value` and it's replaced with the joining player's n
 
 ## Presets
 
-The shipped `joinmessages.yml` includes **150+ ready-made entrances** — seasonal (Halloween, Christmas, Easter), themed (pirate, ninja, vampire, robotic, cosmic), gemstone, pride, and gradient/animated styles. Delete the ones you don't want, or add your own following the shape above.
+The shipped `joinmessages.yml` includes **150+ ready-made entrances**: seasonal (Halloween, Christmas, Easter), themed (pirate, ninja, vampire, robotic, cosmic), gemstone, pride, and gradient/animated styles. Delete the ones you don't want, or add your own following the shape above.
 
-> **Animated styles:** entries whose colors fall in a resource-pack shader trigger range (e.g. the `#F0F0xx` / `#F5F5xx` / `#FAFAxx` / `#FCFCxx` families in the defaults) light up automatically if your pack drives text effects from those hex codes — the same mechanism used by [Rebirth Colors](Cosmetic-Types.md#static-vs-animated-rebirth-styles). With no such pack they simply render as ordinary colored text.
+> **Animated styles:** entries whose colors fall in a resource-pack shader trigger range (e.g. the `#F0F0xx` / `#F5F5xx` / `#FAFAxx` / `#FCFCxx` families in the defaults) light up automatically if your pack drives text effects from those hex codes, the same mechanism used by [Rebirth Colors](Cosmetic-Types.md#static-vs-animated-rebirth-styles). With no such pack they simply render as ordinary colored text.
 
 ## Equipping
 
@@ -46,7 +46,7 @@ The shipped `joinmessages.yml` includes **150+ ready-made entrances** — season
 
 ## See also
 
-[Leave Messages](Leave-Messages) — the same mechanic, mirrored onto the player leaving instead of joining.
+[Leave Messages](Leave-Messages) uses the same mechanic, mirrored onto the player leaving instead of joining.
 
 ---
 

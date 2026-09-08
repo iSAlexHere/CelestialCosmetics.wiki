@@ -1,6 +1,6 @@
 # GUI Customization
 
-Every menu in CelestialCosmetics — the main menu, category browsers, the Actions menu, the Auction House, and the Crates menu — is rebuildable from configuration. Nothing is hardcoded: any button or icon can be **moved**, **restyled**, or **hidden entirely**.
+Every menu in CelestialCosmetics, from the main menu and category browsers to the Actions menu, the Auction House, and the Crates menu, is rebuildable from configuration. Nothing is hardcoded: any button or icon can be **moved**, **restyled**, or **hidden entirely**.
 
 ## The Core Pattern
 
@@ -18,7 +18,7 @@ some.button.path:
   texture: "eyJ0..."      # only used if material: PLAYER_HEAD
 ```
 
-`enabled: false` doesn't just hide the item visually — clicking that slot does nothing, because the same resolved slot is used both to place the button and to detect the click. Moving a button in config automatically moves where clicks are handled too; there's no way for them to desync.
+`enabled: false` doesn't just hide the item visually. Clicking that slot does nothing either, because the same resolved slot is used both to place the button and to detect the click. Moving a button in config automatically moves where clicks are handled too, so there's no way for them to desync.
 
 If a configured `slot` doesn't fit the menu it's being drawn in (for example, a slot of 45 configured for a menu that's only 27 slots big), the plugin safely falls back to a sensible default position instead of throwing an error.
 
@@ -47,7 +47,7 @@ menu:
     name: "&7You don't own any of these yet"
 ```
 
-Each category button supports `enabled: false` to remove a whole category from the menu (and from the click-routing) if you don't want players accessing it — for example, disabling Chat Color entirely on a server that doesn't wire that placeholder into chat.
+Each category button supports `enabled: false` to remove a whole category from the menu (and from the click-routing) if you don't want players accessing it, for example disabling Chat Color entirely on a server that doesn't wire that placeholder into chat.
 
 The Auction House and Crates buttons on the main menu are configured under `auction.menu` and `crates-menu` respectively, following the exact same pattern (`slot`, `enabled`, `material`, `name`, `lore`, `texture`).
 
@@ -72,11 +72,11 @@ menu:
       material: BARRIER
 ```
 
-`content-slots` controls **both** where cosmetics appear **and** how many fit per page — set it to a custom list to build a 2-row compact layout, a diamond shape, or anything else your resource pack's menu texture calls for.
+`content-slots` controls **both** where cosmetics appear **and** how many fit per page. Set it to a custom list to build a 2-row compact layout, a diamond shape, or anything else your resource pack's menu texture calls for.
 
 ## "Unequip All" (Main Menu)
 
-A dedicated button on the **main menu** (not a category submenu) that clears every category at once — including unwinding an active Set's individual pieces and re-applying the Rank Effect/Background/Glow cleanup that a normal per-category clear does.
+A dedicated button on the **main menu** (not a category submenu) that clears every category at once, including unwinding an active Set's individual pieces and re-applying the Rank Effect/Background/Glow cleanup that a normal per-category clear does.
 
 ```yaml
 menu:
@@ -114,11 +114,11 @@ menu:
       name: "&e« Back"
 ```
 
-> **`equip` has no `name:` field on purpose.** It shows one of two labels depending on state (not equipped vs. already equipped), which a single static `name:` can't represent — those two strings are translated separately in `messages.yml` (`actions-equip-button-equip` / `actions-equip-button-equipped`). See [Translations](Translations.md).
+> **`equip` has no `name:` field on purpose.** It shows one of two labels depending on state (not equipped vs. already equipped), which a single static `name:` can't represent. Those two strings are translated separately in `messages.yml` (`actions-equip-button-equip` / `actions-equip-button-equipped`). See [Translations](Translations.md).
 
 ## Confirmation Menus
 
-Used for both "confirm Auction House purchase" and "confirm paying to open a crate" — same config keys, shared behavior:
+Used for both "confirm Auction House purchase" and "confirm paying to open a crate", with the same config keys and shared behavior:
 
 ```yaml
 menu:
@@ -135,7 +135,7 @@ menu:
       name: "&c&lCANCEL"
 ```
 
-> These live under `menu.confirm-buttons` and `menu.preview-buttons` (below) — **not** under `auction.confirm-buttons`/`auction.preview-buttons`. A config generated before 4.18.0 may still have them in the old `auction:` spot; move them under `menu:` as shown here, or they'll be silently ignored.
+> These live under `menu.confirm-buttons` and `menu.preview-buttons` (below), **not** under `auction.confirm-buttons`/`auction.preview-buttons`. A config generated before 4.18.0 may still have them in the old `auction:` spot; move them under `menu:` as shown here, or they'll be silently ignored.
 
 ## Crates Menu
 

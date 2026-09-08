@@ -24,7 +24,7 @@ So the player picks a **background** and, separately, an **effect** that recolor
 
 > **Why the `&r` matters:** effect codes (especially shader-trigger hex like `&#F0F0xx`) would otherwise continue past the background and displace/recolor the text. The reset stops the effect at the background. Keep it in your template.
 
-## The offset — chat vs TAB
+## The offset: chat vs TAB
 
 ItemsAdder exposes offsets in **two forms**, and each consumer needs its own:
 
@@ -41,7 +41,7 @@ rank-color:
 
 Then use the two placeholders accordingly:
 - **`%celestial_rank%`** in your chat format
-- **`%celestial_rank_tab%`** in TAB (`tabprefix`) — enable TAB's nested-placeholder support so the inner `%img_offset%` resolves.
+- **`%celestial_rank_tab%`** in TAB (`tabprefix`). Enable TAB's nested-placeholder support so the inner `%img_offset%` resolves.
 
 ## Per-rank configuration (`rankcolors.yml`)
 
@@ -65,7 +65,7 @@ rank-color:
     manager:
       name: 'Manager'
       text: 'ꈋ'
-      background: '𞄒'          # a wider plate — MANAGER is a longer word
+      background: '𞄒'          # a wider plate, since MANAGER is a longer word
       offset: -60
     default:
       name: 'Member'
@@ -84,7 +84,7 @@ rank-color:
 
 - **Effect** = the equipped Rank Effect's `value`, else `rank-color.default-effect`.
 - **Background** = the equipped Rank Background's `value` (if allowed for the rank), else the rank's own `background`, else `rank-color.default-background`.
-- **Offset** = the rank's `offset`, else the global `rank-color.offset`. (A per-background offset can override it — see [Rank Backgrounds](Rank-Backgrounds).)
+- **Offset** = the rank's `offset`, else the global `rank-color.offset`. (A per-background offset can override it, see [Rank Backgrounds](Rank-Backgrounds).)
 - **Text** = the rank's `text` glyph; if blank, the plain `name` is shown so nothing breaks before you add glyphs.
 
 ## Simple mode

@@ -8,7 +8,7 @@ A five-minute walkthrough to get your first cosmetics live.
 /cosmetics give YourName tag dragon
 ```
 
-This adds 1 copy of the `dragon` tag to your vault (tags are defined in `tags.yml` — the plugin ships with example entries).
+This adds 1 copy of the `dragon` tag to your vault (tags are defined in `tags.yml`, and the plugin ships with example entries).
 
 ## 2. Open your vault
 
@@ -18,9 +18,9 @@ This adds 1 copy of the `dragon` tag to your vault (tags are defined in `tags.ym
 
 Click **Tags**, then click the Dragon tag. A new menu opens with three options:
 
-- **EQUIP** — puts it on
-- **WITHDRAW** — pulls it out as a physical, tradeable item
-- **AUCTION** — lists it for sale (only shown if you own a real copy)
+- **EQUIP**: puts it on
+- **WITHDRAW**: pulls it out as a physical, tradeable item
+- **AUCTION**: lists it for sale (only shown if you own a real copy)
 
 Click **EQUIP**.
 

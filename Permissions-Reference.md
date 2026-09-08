@@ -34,8 +34,8 @@ Override the auto node with an explicit `permission:` field per cosmetic if you 
 
 ## Two kinds of access
 
-- **Vault copy** (from crates / `/cosmetics give`) — a real, stackable, **tradeable/sellable** copy.
-- **Permission** (granted to a rank/group) — **unlimited** access but **cannot** be withdrawn, traded or sold.
+- **Vault copy** (from crates / `/cosmetics give`): a real, stackable, **tradeable/sellable** copy.
+- **Permission** (granted to a rank/group): **unlimited** access but **cannot** be withdrawn, traded or sold.
 
 ```
 /lp group vip permission set celestial.cosmetics.set.rainbow true
@@ -45,11 +45,11 @@ Grant access this way for rank perks; use `/cosmetics give` when you want the pl
 
 ## Chat Emojis are different
 
-A chat emoji is never "equipped" — the permission is a straight on/off gate. Grant `celestial.cosmetics.chatemoji.smile` (or `celestial.cosmetics.chatemoji.*`) to a rank and every member can type that shortcode immediately. See [Chat Emojis](Chat-Emojis).
+A chat emoji is never "equipped". The permission is a straight on/off gate. Grant `celestial.cosmetics.chatemoji.smile` (or `celestial.cosmetics.chatemoji.*`) to a rank and every member can type that shortcode immediately. See [Chat Emojis](Chat-Emojis).
 
 ## Rank Backgrounds & ranks
 
-Beyond the permission, a background can be restricted to specific LuckPerms groups with a `ranks:` list in `rank-backgrounds.yml` — see [Rank Backgrounds](Rank-Backgrounds).
+Beyond the permission, a background can be restricted to specific LuckPerms groups with a `ranks:` list in `rank-backgrounds.yml`. See [Rank Backgrounds](Rank-Backgrounds).
 
 ---
 

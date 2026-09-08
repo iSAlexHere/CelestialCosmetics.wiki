@@ -1,18 +1,18 @@
 # Translations
 
-Every player-facing string in CelestialCosmetics — menu titles, button names, lore, crate text, command responses, the admin wizard — is config-driven. Nothing is hardcoded in a way that can't be overridden. This page is the map of *where* to translate what.
+Every player-facing string in CelestialCosmetics, from menu titles and button names to lore, crate text, command responses, and the admin wizard, is config-driven. Nothing is hardcoded in a way that can't be overridden. This page is the map of *where* to translate what.
 
 ## The two files that matter
 
 **`messages.yml`** holds every sentence: base messages, trade/Auction House text, crate text, cosmetic descriptions, command responses (`cli.*`), and the admin creation wizard's prompts (`wizard.*`).
 
-**`config.yml`** holds every menu *title* and *button name* — category names, the Auction House/Crates/Search buttons, admin buttons, and navigation (Back/Previous/Next/Unequip/Unequip All).
+**`config.yml`** holds every menu *title* and *button name*: category names, the Auction House/Crates/Search buttons, admin buttons, and navigation (Back/Previous/Next/Unequip/Unequip All).
 
-Both are reloadable with `/cosmetics reload` — no restart needed to see a translation change.
+Both are reloadable with `/cosmetics reload`, so no restart is needed to see a translation change.
 
 ## Type labels: one key, everywhere <sup>(since 4.18.0)</sup>
 
-A category's display name — "Chat Color", "Rank Effect", etc. — shows up in a lot more places than just its own menu button: crate reward lore, trade item lore, the Auction House, the actions menu, the admin wizard, and cosmetic descriptions (`{type}`, `{type_lower}`, `{type_upper}`). Rather than hunting all of those down individually, `messages.yml` has one dedicated map that drives all of them at once:
+A category's display name, like "Chat Color" or "Rank Effect", shows up in a lot more places than just its own menu button: crate reward lore, trade item lore, the Auction House, the actions menu, the admin wizard, and cosmetic descriptions (`{type}`, `{type_lower}`, `{type_upper}`). Rather than hunting all of those down individually, `messages.yml` has one dedicated map that drives all of them at once:
 
 ```yaml
 messages:
@@ -34,7 +34,7 @@ messages:
     set: Cosmetic Set
 ```
 
-Change a type's name here once, and it updates **everywhere** that type is mentioned. Keep it in sync with the matching `menu.categories.<type>.name` in `config.yml`, so the category button and everywhere else agree — before 4.18.0 these two could drift apart because most of this map didn't exist yet (only `namecolor` and `set` had entries), so a type's name could show correctly on its category button but fall back to the English default everywhere else.
+Change a type's name here once, and it updates **everywhere** that type is mentioned. Keep it in sync with the matching `menu.categories.<type>.name` in `config.yml`, so the category button and everywhere else agree. Before 4.18.0 these two could drift apart because most of this map didn't exist yet (only `namecolor` and `set` had entries), so a type's name could show correctly on its category button but fall back to the English default everywhere else.
 
 > **Upgrading from before 4.18.0?** Check that all 15 keys above are present in your `messages.yml`. Any missing key silently falls back to the plugin's built-in English name for that type.
 
@@ -59,7 +59,7 @@ A few short pieces of text used to be hardcoded in Java with no config key backi
 
 ## What stays untranslated by default
 
-The actual cosmetic *content* — names like "Dragon" or "Dubstep Wobble" inside `cosmetics/*.yml` — is separate from the UI chrome above, and isn't touched by a UI translation pass unless you edit those files too.
+The actual cosmetic *content*, names like "Dragon" or "Dubstep Wobble" inside `cosmetics/*.yml`, is separate from the UI chrome above, and isn't touched by a UI translation pass unless you edit those files too.
 
 ## Checklist for a full translation
 

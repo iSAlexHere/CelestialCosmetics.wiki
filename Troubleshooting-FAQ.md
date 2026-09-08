@@ -9,19 +9,19 @@
 
 ## Glow shows white / no color
 
-The glow color comes from the player's **scoreboard team**, and nametag plugins like **TAB** manage that same team — a player can only be in one team, so without help TAB overrides the color and the glow goes white.
+The glow color comes from the player's **scoreboard team**, and nametag plugins like **TAB** manage that same team. A player can only be in one team, so without help TAB overrides the color and the glow goes white.
 
-**Fix:** install **[PacketEvents](https://modrinth.com/plugin/packetevents)**. The plugin then intercepts team packets and forces the glow color even with TAB running (console shows `Glow: PacketEvents hook active`), **without taking over the team itself** — TAB keeps full control (sorting, collision, rank badge/prefix), we only repaint the color. Color changes apply instantly to everyone already online, no reconnect needed. Note: since glow and nametag share the team color, coloring the glow can also color the nametag.
+**Fix:** install **[PacketEvents](https://modrinth.com/plugin/packetevents)**. The plugin then intercepts team packets and forces the glow color even with TAB running (console shows `Glow: PacketEvents hook active`), **without taking over the team itself**. TAB keeps full control (sorting, collision, rank badge/prefix), we only repaint the color. Color changes apply instantly to everyone already online, no reconnect needed. Note: since glow and nametag share the team color, coloring the glow can also color the nametag.
 
-Also remember: **you can't see your own glow** in first person — check from another player or third person (F5).
+Also remember: **you can't see your own glow** in first person, so check from another player or third person (F5).
 
 ## The overhead nametag doesn't show my hex Name Color
 
-That's a Minecraft client limitation, not a bug: the real nametag above a player's head can only render one of the **16 legacy colors**, no matter which plugin builds it. Use `%celestial_namecolor_legacy%` (rounds to the nearest legacy color) wherever a nametag plugin's overhead-nametag field is involved, e.g. TAB's `tagprefix`. `%celestial_namecolor%` (full hex) keeps working everywhere else — chat, tablist, menus. See [Placeholders Reference](Placeholders-Reference#namecolor_legacy-and-the-overhead-nametag).
+That's a Minecraft client limitation, not a bug: the real nametag above a player's head can only render one of the **16 legacy colors**, no matter which plugin builds it. Use `%celestial_namecolor_legacy%` (rounds to the nearest legacy color) wherever a nametag plugin's overhead-nametag field is involved, e.g. TAB's `tagprefix`. `%celestial_namecolor%` (full hex) keeps working everywhere else: chat, tablist, menus. See [Placeholders Reference](Placeholders-Reference#namecolor_legacy-and-the-overhead-nametag).
 
 ## No join/leave message shows at all
 
-Working as intended — [Join Messages](Join-Messages) and [Leave Messages](Leave-Messages) are **opt-in only**. A player with nothing equipped joins/leaves in complete silence, with no vanilla fallback text. Only players who actually equipped one of these cosmetics broadcast anything.
+Working as intended. [Join Messages](Join-Messages) and [Leave Messages](Leave-Messages) are **opt-in only**. A player with nothing equipped joins/leaves in complete silence, with no vanilla fallback text. Only players who actually equipped one of these cosmetics broadcast anything.
 
 ## The rank offset (`:offset_-40:`) shows literally in TAB
 
@@ -53,11 +53,11 @@ Your `economy-mode` couldn't start. Check console: Vault/economy plugin missing,
 
 ## A menu button's `name:` has no effect no matter what I put
 
-Some buttons share a config path across two menus (`menu.confirm-buttons` is used by both the crate open-confirm and the Auction House purchase-confirm, for instance — one edit affects both). If a field genuinely does nothing, check you're on **4.18.0+**: before that version, `menu.confirm-buttons`/`menu.preview-buttons` lived under the wrong path (`auction.*`) in the shipped config, so editing their `name:` silently had zero effect. See [GUI Customization](GUI-Customization.md#confirmation-menus).
+Some buttons share a config path across two menus (`menu.confirm-buttons` is used by both the crate open-confirm and the Auction House purchase-confirm, for instance, so one edit affects both). If a field genuinely does nothing, check you're on **4.18.0+**: before that version, `menu.confirm-buttons`/`menu.preview-buttons` lived under the wrong path (`auction.*`) in the shipped config, so editing their `name:` silently had zero effect. See [GUI Customization](GUI-Customization.md#confirmation-menus).
 
 ## Claiming a cosmetic/crate key only works sometimes, depending on where I'm looking
 
-This points to another plugin consuming the right-click before CelestialCosmetics sees it — common on servers with a combat/dungeon plugin that treats every right-click as a weapon-swing attempt. **4.18.0+** processes these clicks at the earliest possible priority specifically to avoid this; if you're still on an older version, update. See [Vault & Trading](Vault-and-Trading.md#claiming).
+This points to another plugin consuming the right-click before CelestialCosmetics sees it, common on servers with a combat/dungeon plugin that treats every right-click as a weapon-swing attempt. **4.18.0+** processes these clicks at the earliest possible priority specifically to avoid this; if you're still on an older version, update. See [Vault & Trading](Vault-and-Trading.md#claiming).
 
 ## Placeholders show as raw text
 
@@ -70,14 +70,14 @@ Those need an **ItemsAdder** (or compatible) resource pack loaded on the client.
 
 ## A category is missing from the menu
 
-Check `categories-enabled` in `config.yml` — a disabled category is hidden everywhere.
+Check `categories-enabled` in `config.yml`. A disabled category is hidden everywhere.
 
 ## No hologram appears above my crate block
 
-- **FancyHolograms isn't installed or isn't enabled.** The label needs [FancyHolograms](https://modrinth.com/plugin/fancyholograms) specifically — other hologram plugins aren't hooked into (yet).
+- **FancyHolograms isn't installed or isn't enabled.** The label needs [FancyHolograms](https://modrinth.com/plugin/fancyholograms) specifically. Other hologram plugins aren't hooked into (yet).
 - Check `crate-holograms.enabled: true` in `config.yml`, and that the crate doesn't have `hologram.enabled: false` set for itself in `crates.yml`.
-- Make sure the block is actually **linked** — `/cosmetics crate blocks` lists every linked location. A block declared in `crates.<id>.blocks` only gets linked after a restart or `/cosmetics reload`.
-- The label sits `crate-holograms.height-offset` blocks above the block's centre (1.6 by default) — check you're not just looking past it.
+- Make sure the block is actually **linked**. `/cosmetics crate blocks` lists every linked location. A block declared in `crates.<id>.blocks` only gets linked after a restart or `/cosmetics reload`.
+- The label sits `crate-holograms.height-offset` blocks above the block's centre (1.6 by default), so check you're not just looking past it.
 
 ## My crate never shows as "Limited"
 

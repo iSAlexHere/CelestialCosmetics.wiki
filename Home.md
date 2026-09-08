@@ -4,9 +4,9 @@
 
 # CelestialCosmetics Wiki
 
-Welcome to the complete documentation for **CelestialCosmetics** — a full cosmetics **economy** for Paper networks: tags, colors, emojis, glows, a layered rank-styling system, join messages, chat emojis, sets, player trading, an Auction House, a complete crate system, and **MySQL cross-server sync**, all wrapped in a 100% configurable GUI.
+Welcome to the complete documentation for **CelestialCosmetics**, a full cosmetics **economy** for Paper networks: tags, colors, emojis, glows, a layered rank-styling system, join messages, chat emojis, sets, player trading, an Auction House, a complete crate system, and **MySQL cross-server sync**, all wrapped in a 100% configurable GUI.
 
-> The plugin is a premium resource — get it on **[BuiltByBit](https://builtbybit.com/resources/celestialcosmetics.119733)**. This wiki is the source of truth for setup and configuration.
+> The plugin is a premium resource, get it on **[BuiltByBit](https://builtbybit.com/resources/celestialcosmetics.119733)**. This wiki is the source of truth for setup and configuration.
 
 ## 📖 Table of Contents
 
@@ -19,7 +19,7 @@ Welcome to the complete documentation for **CelestialCosmetics** — a full cosm
 
 ### Cosmetics
 - [Cosmetic Types](Cosmetic-Types)
-- [The Rank System](Rank-System) — effect + background + text, per rank
+- [The Rank System](Rank-System): effect + background + text, per rank
 - [Rank Backgrounds](Rank-Backgrounds)
 - [Glows](Glows)
 - [Join Messages](Join-Messages) · [Leave Messages](Leave-Messages)
@@ -35,7 +35,7 @@ Welcome to the complete documentation for **CelestialCosmetics** — a full cosm
 
 ### Customization & Admin
 - [GUI Customization](GUI-Customization)
-- [Translations](Translations) — every button, title and lore line is 100% translatable
+- [Translations](Translations): every button, title and lore line is 100% translatable
 - [Admin Tools](Admin-Tools)
 
 ### Reference
@@ -50,7 +50,7 @@ Welcome to the complete documentation for **CelestialCosmetics** — a full cosm
 
 Most cosmetics plugins are a menu that flips a boolean permission on. CelestialCosmetics is built differently: every cosmetic is a real, **stackable, ownable item**. Players hold multiple copies, trade them, sell them on a live Auction House, or win them from crates with real global stock limits and server-wide broadcasts for unique prizes.
 
-With **MySQL storage**, a player's whole cosmetic profile — owned cosmetics, equipped looks, vault, pity and daily progress — follows them across every server on your network.
+With **MySQL storage**, a player's whole cosmetic profile, including owned cosmetics, equipped looks, vault, pity and daily progress, follows them across every server on your network.
 
 ## Compatibility at a glance
 
@@ -62,4 +62,4 @@ With **MySQL storage**, a player's whole cosmetic profile — owned cosmetics, e
 | **Required** | PlaceholderAPI, LuckPerms |
 | **Optional** | MySQL (network), PacketEvents (glow+TAB), FancyHolograms (crate labels), a currency plugin, ItemsAdder/Oraxen/Nexo |
 
-See [Compatibility](Compatibility) for details. Bukkit/Spigot are **not** supported — Paper only.
+See [Compatibility](Compatibility) for details. Bukkit/Spigot are **not** supported, Paper only.

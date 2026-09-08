@@ -1,8 +1,8 @@
 # Leave Messages
 
-A **Leave Message** is a custom, styled line broadcast in chat when the player leaves the server. It's a full cosmetic type — owned in the vault and equipped from `/cosmetics` — and works exactly like [Join Messages](Join-Messages), mirrored onto the quit event.
+A **Leave Message** is a custom, styled line broadcast in chat when the player leaves the server. It's a full cosmetic type, owned in the vault and equipped from `/cosmetics`, and it works exactly like [Join Messages](Join-Messages), mirrored onto the quit event.
 
-Leave Messages are **opt-in only**. If a player has one equipped, it **replaces** the normal quit broadcast. If they have nothing equipped, the player leaves in complete silence — no vanilla "X left the game" text, no filler message, nothing. Only players who actually equipped a Leave Message cosmetic broadcast anything.
+Leave Messages are **opt-in only**. If a player has one equipped, it **replaces** the normal quit broadcast. If they have nothing equipped, the player leaves in complete silence, with no vanilla "X left the game" text, no filler message, nothing. Only players who actually equipped a Leave Message cosmetic broadcast anything.
 
 Delivery bypasses `bukkit.broadcast.user` entirely (the message is sent directly to every online player), so it reaches everyone even on servers whose permission plugin locks that permission down to OPs.
 

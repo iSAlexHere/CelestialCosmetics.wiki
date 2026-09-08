@@ -17,7 +17,7 @@ CelestialCosmetics has **14 cosmetic categories** (plus [Sets](Sets), which bund
 | Leave Message | `leavemessage` | A custom styled leave broadcast | [Leave Messages](Leave-Messages) |
 | Chat Emoji | `chatemoji` | `:shortcode:` glyphs typed inline in chat | [Chat Emojis](Chat-Emojis) |
 
-Every cosmetic is a real, **stackable, ownable** item — see [Vault & Trading](Vault-and-Trading).
+Every cosmetic is a real, **stackable, ownable** item. See [Vault & Trading](Vault-and-Trading).
 
 ## Tags
 
@@ -104,9 +104,9 @@ Set the source in `config.yml` (`rebirth-source-placeholder`). Exposed via `%cel
 
 ## Custom Stat 1 / 2 / 3
 
-Three extra slots that work **exactly like Rebirth Color** — same prefix/text/suffix/gradient/bold styling, same in-game creation wizard, same rank-default support — but each one is pointed at **whatever placeholder you configure**, independently. They ship completely empty on purpose: nothing shows up until you set a source placeholder for a slot.
+Three extra slots that work **exactly like Rebirth Color** (same prefix/text/suffix/gradient/bold styling, same in-game creation wizard, same rank-default support), but each one is pointed at **whatever placeholder you configure**, independently. They ship completely empty on purpose: nothing shows up until you set a source placeholder for a slot.
 
-Use these when you have a **second (or third) progression stat** you want displayed alongside Rebirth — for example a rankup/prestige value from a different plugin.
+Use these when you have a **second (or third) progression stat** you want displayed alongside Rebirth, for example a rankup/prestige value from a different plugin.
 
 ```yaml
 # config.yml
@@ -127,7 +127,7 @@ customstat1-styles:
     suffix: '&b]'
 ```
 
-Exposed via `%celestial_customstat1%` (and `2`/`3`) — place it anywhere in your chat format, e.g. right after `%celestial_rebirth%`:
+Exposed via `%celestial_customstat1%` (and `2`/`3`). Place it anywhere in your chat format, e.g. right after `%celestial_rebirth%`:
 
 ```yaml
 "%celestial_rebirth% %celestial_customstat1% %celestial_namecolor%{name} ..."
@@ -135,11 +135,11 @@ Exposed via `%celestial_customstat1%` (and `2`/`3`) — place it anywhere in you
 
 Each slot has its own `categories-enabled.customstatN`, `customstatN-enabled` (legacy-style toggle, same pattern as `rebirth-enabled`), `customstatN-source-placeholder`, and `customstatN-default-style`. Config file: `cosmetics/customstatN.yml`, same shape as `rebirth.yml`.
 
-> **Not unlimited.** These are 3 fixed slots, not a dynamic/unlimited system — the underlying storage keeps one equipped selection per cosmetic type, so a true "unlimited custom placeholders" system would need a deeper data-layer change. 3 slots comfortably covers a second and third progression stat with room to spare.
+> **Not unlimited.** These are 3 fixed slots, not a dynamic/unlimited system, because the underlying storage keeps one equipped selection per cosmetic type, so a true "unlimited custom placeholders" system would need a deeper data-layer change. 3 slots comfortably covers a second and third progression stat with room to spare.
 
 ## Icons: Custom Model Data & Player Heads
 
-Every `icon:` accepts a vanilla `Material`, or `PLAYER_HEAD` + a `texture:` value (paste any base64 **Value** from minecraft-heads.com). `custom-model-data` is supported on menu buttons for resource-pack servers — see [GUI Customization](GUI-Customization).
+Every `icon:` accepts a vanilla `Material`, or `PLAYER_HEAD` + a `texture:` value (paste any base64 **Value** from minecraft-heads.com). `custom-model-data` is supported on menu buttons for resource-pack servers. See [GUI Customization](GUI-Customization).
 
 ## Descriptions
 

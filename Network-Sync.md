@@ -2,7 +2,7 @@
 
 CelestialCosmetics can store everything in a shared **MySQL / MariaDB** database so a player's cosmetics follow them across **every server on your network**: owned cosmetics, equipped looks, the vault, the Auction House, crate stock, pity counters and daily claims all become network-wide.
 
-Single server? Leave it on **SQLite** (the default) — no setup needed.
+Single server? Leave it on **SQLite** (the default). No setup needed.
 
 ## Configuration (`config.yml`)
 
@@ -34,7 +34,7 @@ storage:
    ```
 2. On **every** server, set `storage.type: mysql` and point it at the **same** database.
 3. Keep the cosmetic config files **identical** across servers (the database stores who owns what; the YAML files define what the cosmetics are).
-4. Start the servers — the tables are created automatically.
+4. Start the servers. The tables are created automatically.
 
 ## How it works
 
@@ -45,7 +45,7 @@ storage:
 ## Notes & limits
 
 - **First start needs internet** on the server to fetch the driver/pool libraries. Air-gapped servers won't be able to load them.
-- **Currency isn't synced by this plugin** — that's the job of your economy plugin. For a network economy, make sure your currency plugin (Vault economy, EdDungeons, PlayerPoints…) is itself network-aware.
+- **Currency isn't synced by this plugin.** That's the job of your economy plugin. For a network economy, make sure your currency plugin (Vault economy, EdDungeons, PlayerPoints…) is itself network-aware.
 - **No live cross-server broadcasts**: a unique crate win is announced on the server where it happened, not network-wide (data is still shared through the DB).
 - On very fast BungeeCord server switches there is a small theoretical window between the flush on one server and the load on the next; in practice this is rarely noticeable.
 

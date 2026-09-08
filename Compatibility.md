@@ -12,7 +12,7 @@ CelestialCosmetics uses the **Paper API** (for example Paper's async chat event)
 
 ## Clients
 
-Players can join from **any client version** as long as you run **[ViaVersion](https://www.spigotmc.org/resources/viaversion.19254/)** (and **ViaBackwards** for older clients) on the server. Client compatibility is handled at the protocol level by Via — the plugin only needs to run on your server's Paper version.
+Players can join from **any client version** as long as you run **[ViaVersion](https://www.spigotmc.org/resources/viaversion.19254/)** (and **ViaBackwards** for older clients) on the server. Client compatibility is handled at the protocol level by Via, so the plugin only needs to run on your server's Paper version.
 
 ## Required plugins
 
@@ -25,9 +25,9 @@ Players can join from **any client version** as long as you run **[ViaVersion](h
 
 | Plugin | Enables |
 |---|---|
-| **MySQL / MariaDB** | Cross-server sync — see [Network Sync](Network-Sync) |
+| **MySQL / MariaDB** | Cross-server sync, see [Network Sync](Network-Sync) |
 | [PacketEvents](https://modrinth.com/plugin/packetevents) | Colored [Glows](Glows) that survive TAB's nametag teams |
-| Vault / EdDungeons / any currency plugin | Auction House & paid crates — see [Economy Integration](Economy-Integration) |
+| Vault / EdDungeons / any currency plugin | Auction House & paid crates, see [Economy Integration](Economy-Integration) |
 | ItemsAdder / Oraxen / Nexo | Custom GUI textures and rank/emoji glyphs |
 | TAB | Rank display in the tab list / nametags via `%celestial_rank_tab%` |
 

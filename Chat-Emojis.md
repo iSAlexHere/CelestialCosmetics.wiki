@@ -1,14 +1,14 @@
 # Chat Emojis
 
-**Chat Emojis** let players type a `:shortcode:` in chat and have it replaced with a glyph — normally a custom glyph from an ItemsAdder font pack.
+**Chat Emojis** let players type a `:shortcode:` in chat and have it replaced with a glyph, normally a custom glyph from an ItemsAdder font pack.
 
-They are the one cosmetic type that is **never equipped**. There's no "active" chat emoji: simply having access to one lets a player use it in any message, as many times as they like, combined with any others they own. Nothing is stored as a selection — access alone is the whole feature.
+They are the one cosmetic type that is **never equipped**. There's no "active" chat emoji: simply having access to one lets a player use it in any message, as many times as they like, combined with any others they own. Nothing is stored as a selection, access alone is the whole feature.
 
 ## How it works
 
 1. A player types a message containing a shortcode, e.g. `gg :fire: nice run :star:`.
 2. For each shortcode in the message, the plugin checks whether the player has that emoji's permission.
-3. Ones they have access to are replaced with the configured `value` glyph. Ones they don't are **left exactly as typed** — no error, no stripping.
+3. Ones they have access to are replaced with the configured `value` glyph. Ones they don't are **left exactly as typed**, with no error and no stripping.
 
 ## Configuration (`chatemojis.yml`)
 
@@ -32,7 +32,7 @@ chat-emojis:
 |---|---|---|
 | `display` | yes | Name shown in the browse menu |
 | `shortcode` | yes | The literal text a player types (e.g. `:fire:`) |
-| `value` | yes | The replacement glyph — usually a private-use `\uE0xx` character from an ItemsAdder pack |
+| `value` | yes | The replacement glyph, usually a private-use `\uE0xx` character from an ItemsAdder pack |
 | `icon` | yes | Menu icon material (or `PLAYER_HEAD` + `texture:`) |
 | `permission` | no | Defaults to `celestial.cosmetics.chatemoji.<id>` |
 

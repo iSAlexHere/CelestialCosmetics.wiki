@@ -1,6 +1,6 @@
 # Rank Backgrounds
 
-A **Rank Background** is the "plate" image drawn behind the rank text (see [The Rank System](Rank-System)). It's a full cosmetic type (`rankbg`) — owned in the vault, equipped from `/cosmetics`, restrictable per rank.
+A **Rank Background** is the "plate" image drawn behind the rank text (see [The Rank System](Rank-System)). It's a full cosmetic type (`rankbg`), owned in the vault, equipped from `/cosmetics`, restrictable per rank.
 
 The chosen [Rank Effect](Rank-System) tints the background, so the **same** background can look different per effect. Keep backgrounds **light/greyscale** if you want effects to recolor them cleanly.
 
@@ -51,7 +51,7 @@ equipped RANKBG (if allowed for the rank)  →  the rank's default background  �
 - **Players:** open `/cosmetics` → Rank Background → click one you own.
 - **Admins:** `/cosmetics give <player> rankbg <id>` (a real, tradeable copy) or `/cosmetics set <player> rankbg <id>` (force-equip).
 
-Backgrounds are earned like any other cosmetic — via [Crates](Crates), given by an admin, or granted by permission.
+Backgrounds are earned like any other cosmetic: via [Crates](Crates), given by an admin, or granted by permission.
 
 ---
 

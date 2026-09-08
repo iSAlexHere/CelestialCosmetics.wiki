@@ -33,7 +33,7 @@ You can flag **multiple crates** as daily; each tracks its own cooldown per play
 
 - The grant happens **on login**. When a player joins, any daily crate whose cooldown has elapsed since their last claim drops its keys straight into their inventory.
 - The last-claim time is stored per player per crate in SQLite, so cooldowns survive restarts.
-- Keys are the same physical, tradeable key items as any other crate key — the player opens the crate whenever they like (or trades the key away).
+- Keys are the same physical, tradeable key items as any other crate key. The player opens the crate whenever they like (or trades the key away).
 
 ## Checking progress
 
@@ -49,7 +49,7 @@ Players run:
 
 - Keep a daily crate `always-open: true` so the keys are always usable.
 - Pair with the [pity system](Crates.md#pity--guaranteed-luck) so daily players are guaranteed something good on a schedule.
-- Use `%celestial_keys_<crate>%` in a scoreboard or TAB to show players how many daily keys they're sitting on — see [Placeholders](Placeholders-Reference.md).
+- Use `%celestial_keys_<crate>%` in a scoreboard or TAB to show players how many daily keys they're sitting on. See [Placeholders](Placeholders-Reference.md).
 
 ---
 

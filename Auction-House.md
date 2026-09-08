@@ -16,14 +16,14 @@ You can also sell directly: `/cosmetics sell <type> <id> <price>`.
 
 **Buying:**
 1. Browse the paginated listings.
-2. Click a listing — if it's not yours, a confirmation menu opens showing the price.
+2. Click a listing. If it's not yours, a confirmation menu opens showing the price.
 3. Confirm to buy. The item is added to your vault immediately.
 
 **Cancelling your own listing:** click it in the browse menu (your own listings are visually highlighted) to instantly cancel and get the copy back into your vault.
 
 ## Guarantees
 
-- **Atomic purchases.** The listing removal from the database is the single point of truth — if two players try to buy the same listing at the same instant, only one succeeds. The other is told the listing is no longer available; no currency is ever charged for a failed purchase.
+- **Atomic purchases.** The listing removal from the database is the single point of truth: if two players try to buy the same listing at the same instant, only one succeeds. The other is told the listing is no longer available, and no currency is ever charged for a failed purchase.
 - **Offline-safe payouts.** Sellers get paid even if they log off between listing and sale.
 - **Tax.** A configurable percentage is deducted from the seller's payout, not added to the buyer's price.
 
@@ -33,7 +33,7 @@ You can also sell directly: `/cosmetics sell <type> <id> <price>`.
 auction:
   currency: "credits"
   currency-display: "Credits"
-  economy-mode: "api"          # api | commands — see Economy Integration
+  economy-mode: "api"          # api | commands, see Economy Integration
   balance-placeholder: "%eddungeons_currency_balance_credits%"
   commands:
     give: "{currency} give {player} {amount}"
