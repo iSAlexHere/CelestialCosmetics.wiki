@@ -39,7 +39,9 @@ If you withdraw your *last* copy of something you had equipped, and you have no 
 
 ## Claiming
 
-Right-click a cosmetic item to claim it. Claiming always works, even if you already own other copies — that's the point of stacking. There's no "you already own this" block.
+Right-click a cosmetic item to claim it — **it doesn't matter how**: holding it and clicking air or a block both work, and it also works by right-clicking the item while it's still lying on the ground, before you've even picked it up. Claiming always works, even if you already own other copies — that's the point of stacking. There's no "you already own this" block.
+
+> Since 4.18.0, claiming is processed before any other plugin gets a chance to cancel the click for its own reasons (a combat/dungeon plugin treating every right-click as a weapon swing, for example). If claiming ever seems to only work sometimes depending on what you're looking at, make sure you're on 4.18.0 or newer.
 
 ---
 

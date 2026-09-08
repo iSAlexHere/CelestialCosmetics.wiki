@@ -75,7 +75,7 @@ categories-enabled:       # turn whole cosmetic types on/off
   # ...
 
 economy:
-  economy-mode: vault     # vault | eddungeons | commands
+  economy-mode: vault     # vault | eddungeons | pinnaprison | commands
   currency: "credits"
 
 rebirth-source-placeholder: "%eddungeons_leveling_level_rebirth_formatted%"
@@ -91,6 +91,7 @@ Full breakdown of `storage`: [Network Sync](Network-Sync).
 Full breakdown of `economy`: [Economy Integration](Economy-Integration).
 Full breakdown of the rank config: [The Rank System](Rank-System).
 Full breakdown of `crate-holograms` and default block locations: [Crates](Crates.md#default-block-locations-config).
+How to translate/rename every piece of text the plugin shows: [Translations](Translations.md).
 
 ## Anatomy of a Single Cosmetic Entry
 

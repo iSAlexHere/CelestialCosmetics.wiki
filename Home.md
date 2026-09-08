@@ -35,6 +35,7 @@ Welcome to the complete documentation for **CelestialCosmetics** — a full cosm
 
 ### Customization & Admin
 - [GUI Customization](GUI-Customization)
+- [Translations](Translations) — every button, title and lore line is 100% translatable
 - [Admin Tools](Admin-Tools)
 
 ### Reference

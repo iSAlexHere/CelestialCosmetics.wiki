@@ -49,7 +49,15 @@ See [Network Sync](Network-Sync).
 
 ## Purchases say "unavailable"
 
-Your `economy-mode` couldn't start. Check console: Vault/economy plugin missing, EdDungeons not found, or the balance placeholder not resolving. See [Economy Integration](Economy-Integration).
+Your `economy-mode` couldn't start. Check console: Vault/economy plugin missing, EdDungeons/PinnaPrison not found, or the balance placeholder not resolving. See [Economy Integration](Economy-Integration).
+
+## A menu button's `name:` has no effect no matter what I put
+
+Some buttons share a config path across two menus (`menu.confirm-buttons` is used by both the crate open-confirm and the Auction House purchase-confirm, for instance — one edit affects both). If a field genuinely does nothing, check you're on **4.18.0+**: before that version, `menu.confirm-buttons`/`menu.preview-buttons` lived under the wrong path (`auction.*`) in the shipped config, so editing their `name:` silently had zero effect. See [GUI Customization](GUI-Customization.md#confirmation-menus).
+
+## Claiming a cosmetic/crate key only works sometimes, depending on where I'm looking
+
+This points to another plugin consuming the right-click before CelestialCosmetics sees it — common on servers with a combat/dungeon plugin that treats every right-click as a weapon-swing attempt. **4.18.0+** processes these clicks at the earliest possible priority specifically to avoid this; if you're still on an older version, update. See [Vault & Trading](Vault-and-Trading.md#claiming).
 
 ## Placeholders show as raw text
 

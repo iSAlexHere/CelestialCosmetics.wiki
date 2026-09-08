@@ -29,6 +29,7 @@
 
 **Customization**
 - [GUI Customization](GUI-Customization)
+- [Translations](Translations)
 - [Admin Tools](Admin-Tools)
 
 **Reference**

@@ -74,6 +74,22 @@ menu:
 
 `content-slots` controls **both** where cosmetics appear **and** how many fit per page — set it to a custom list to build a 2-row compact layout, a diamond shape, or anything else your resource pack's menu texture calls for.
 
+## "Unequip All" (Main Menu)
+
+A dedicated button on the **main menu** (not a category submenu) that clears every category at once — including unwinding an active Set's individual pieces and re-applying the Rank Effect/Background/Glow cleanup that a normal per-category clear does.
+
+```yaml
+menu:
+  buttons:
+    clear-all:
+      enabled: true
+      slot: 49
+      material: BARRIER
+      name: "&cUnequip All"
+```
+
+Its lore is editable the same way as everything else, under `messages.yml → menu-lore.clear-all-hint`.
+
 ## The Actions Menu (Equip / Withdraw / Auction)
 
 Opened when a player clicks a cosmetic in their vault.
@@ -88,12 +104,17 @@ menu:
     withdraw:
       enabled: true
       slot: 15
+      name: "&6&lWITHDRAW"
     auction:
       enabled: true
       slot: 20
+      name: "&#F5F537&lAUCTION"
     back:
       slot: 22
+      name: "&e« Back"
 ```
+
+> **`equip` has no `name:` field on purpose.** It shows one of two labels depending on state (not equipped vs. already equipped), which a single static `name:` can't represent — those two strings are translated separately in `messages.yml` (`actions-equip-button-equip` / `actions-equip-button-equipped`). See [Translations](Translations.md).
 
 ## Confirmation Menus
 
@@ -107,10 +128,14 @@ menu:
     confirm:
       slot: 11
       material: LIME_CONCRETE
+      name: "&a&lCONFIRM"
     cancel:
       slot: 15
       material: RED_CONCRETE
+      name: "&c&lCANCEL"
 ```
+
+> These live under `menu.confirm-buttons` and `menu.preview-buttons` (below) — **not** under `auction.confirm-buttons`/`auction.preview-buttons`. A config generated before 4.18.0 may still have them in the old `auction:` spot; move them under `menu:` as shown here, or they'll be silently ignored.
 
 ## Crates Menu
 
@@ -119,8 +144,10 @@ menu:
   preview-buttons:
     open-key:
       slot: 48
+      name: "&#F0F444&lOpen with Key"
     buy:
       slot: 50
+      name: "&#F5F537&lBuy & Open"
 ```
 
 The crate list itself uses the same `content-slots` system as category submenus.
