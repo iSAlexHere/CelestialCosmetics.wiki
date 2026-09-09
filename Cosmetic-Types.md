@@ -139,7 +139,21 @@ Each slot has its own `categories-enabled.customstatN`, `customstatN-enabled` (l
 
 ## Icons: Custom Model Data & Player Heads
 
-Every `icon:` accepts a vanilla `Material`, or `PLAYER_HEAD` + a `texture:` value (paste any base64 **Value** from minecraft-heads.com). `custom-model-data` is supported on menu buttons for resource-pack servers. See [GUI Customization](GUI-Customization).
+Every `icon:` accepts a vanilla `Material`, or `PLAYER_HEAD` + a `texture:` value (paste any base64 **Value** from minecraft-heads.com).
+
+Any cosmetic, in any category, also accepts its own `custom-model-data:`:
+
+```yaml
+tags:
+  dragon:
+    display: "&#fc6c00Dragon"
+    value: "&#fc0000&l[&#fc6c00&lDRAGON&#fc0000&l]"
+    icon: PAPER
+    custom-model-data: 100234   # matches a model in your resource pack
+    permission: celestial.cosmetics.tag.dragon
+```
+
+This is a **per-cosmetic** setting, applied to that cosmetic's item everywhere it's rendered: the vault menu, crate reward previews and wins, trade/voucher items, and Auction House listings, all resolve to the exact same custom-textured item. It's separate from the menu **button** custom-model-data covered in [GUI Customization](GUI-Customization), which only skins the fixed menu buttons (Equip, Back, Buy & Open, etc.), not individual cosmetics. Omit it (or leave it at `0`) for a plain vanilla-icon item, same as before.
 
 ## Descriptions
 

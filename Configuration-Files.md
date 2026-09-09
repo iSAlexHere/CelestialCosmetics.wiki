@@ -52,12 +52,15 @@ plugins/CelestialCosmetics/
 
 ## Automatic Migration
 
-Two migrations happen automatically on startup, no action needed:
+Three things happen automatically on startup, no action needed:
 
 1. **Single-file to multi-file.** If you're upgrading from a version that used one big `config.yml`, the plugin splits it into the separate files above, preserving all your existing cosmetics.
 2. **Flat to folders (since 4.15.0).** If you're upgrading from a version where every `*.yml` sat directly in `plugins/CelestialCosmetics/` (the pre-4.15 layout), each cosmetic file is **moved** into `cosmetics/`. That's a plain file rename, so your comments and formatting are preserved exactly, nothing is re-parsed or rewritten. `crates.yml` and `messages.yml` were already in the right place and aren't touched.
+3. **New settings get added to your existing `config.yml`/`messages.yml` (since 4.19.0).** When an update introduces a new setting or message, it's added straight into your own file, with its default value and comment, so you never have to redo your configuration by hand after updating. Your existing values, comments and ordering are never touched; if even one existing value would be affected, that file's update is skipped entirely and logged, rather than risking anything. A `.bak` copy of the file just before the change is always kept alongside it.
 
-A confirmation is printed to console either way. **Back up the plugin folder before upgrading regardless.**
+   This only applies to `config.yml` and `messages.yml`, since every key in those two is the plugin's own fixed setting. `crates.yml` and every file under `cosmetics/` are the opposite, pure content **you** name and create (crate ids, tag ids, color ids...), so those are only ever written once, when the file doesn't exist yet. An update never re-adds a default cosmetic you deleted on purpose, or reaches into one you've customized.
+
+A confirmation is printed to console whenever any of this runs. **Back up the plugin folder before upgrading regardless.**
 
 ## The `config.yml` General Settings
 
@@ -107,6 +110,7 @@ tags:
     description:                 # optional, overrides the default lore template
       - "&fA fierce dragon-themed tag."
     texture: "eyJ0ZXh0..."        # optional, only if icon: PLAYER_HEAD
+    custom-model-data: 0          # optional, any category, see Cosmetic Types
 ```
 
 Rebirth styles have a slightly different shape (prefix/text/suffix/gradient instead of a flat `value`). See [Cosmetic Types → Rebirth Color](Cosmetic-Types.md#rebirth-color).

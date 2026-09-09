@@ -66,6 +66,32 @@ Two equivalent formats:
 
 `broadcast: true` announces server-wide the first time a reward is won, not on repeat wins, since cosmetics are stackable and repeats are normal. See [Vault & Trading](Vault-and-Trading.md).
 
+## Independent Rolls (rewards above 100% total)
+
+By default, a crate does **one single draw**: every reward's `weight` is only meaningful relative to the others, so the chances across the whole pool always add up to exactly 100%, no matter what numbers you use.
+
+Set `independent-rolls: true` on a crate to change that entirely: **every reward rolls its own chance separately**, `weight` is read as a literal 0-100 percentage, and a single open can win **0, 1, or several rewards at once**. Nothing stops you from setting six rewards to 30% each:
+
+```yaml
+crates:
+  mega:
+    independent-rolls: true
+    rewards:
+      - type: tag
+        id: fire
+        weight: 30        # 30% chance, checked on its own
+      - type: emoji
+        id: rainbow
+        weight: 30        # also 30%, rolled independently
+      - type: set
+        id: aurora
+        weight: 5         # a rare bonus, can land alongside the others
+```
+
+Each reward in the list gets its own independent roll against its own `weight`, so the six 30%'s above don't compete with each other at all, an open can hand out anywhere from nothing to every single one of them. Stock limits and duplicate-doesn't-consume-stock still apply per reward exactly as normal; the only thing that doesn't apply in this mode is **pity** (guaranteed luck only makes sense for a single mutually-exclusive draw, so pity settings are ignored on a crate with `independent-rolls: true`). A key or payment is still consumed even if nothing hits; the player is told there was no luck this time (`messages.crate-independent-none`).
+
+Leave `independent-rolls` unset (or `false`) to keep the classic single-draw behavior exactly as before, this is fully opt-in per crate.
+
 ## Pity / Guaranteed Luck
 
 A pity system prevents long unlucky streaks. Flag the "rare" rewards in a crate with `pity: true`, and give the crate a `pity-threshold`:
@@ -189,12 +215,19 @@ crates:
       enabled: false   # hide the label just for this crate
 ```
 
-Global appearance (text templates, height above the block, on/off switch) lives in `config.yml` under `crate-holograms:`:
+Global appearance lives in `config.yml` under `crate-holograms:` — text templates plus every FancyHolograms display option, all optional beyond `enabled`/`height-offset`:
 
 ```yaml
 crate-holograms:
   enabled: true
-  height-offset: 1.6
+  height-offset: 1.6          # blocks above the block's centre
+  billboard: CENTER           # FIXED | VERTICAL | HORIZONTAL | CENTER (always faces the player)
+  text-alignment: CENTER      # LEFT | CENTER | RIGHT
+  text-shadow: true
+  see-through: false          # true = renders through walls/blocks
+  background: 'NONE'          # a hex RRGGBB, or NONE/DEFAULT for FancyHolograms' own background
+  scale: 1.0                  # uniform scale, 1.0 = normal size
+  visibility-distance: 0      # blocks; 0 = FancyHolograms' own default render distance
   lines-normal:
     - '&f{crate}'
     - '&7Cosmetics Crate'
@@ -204,6 +237,8 @@ crate-holograms:
 ```
 
 `{crate}` is replaced with the crate's `display` name. Without FancyHolograms installed, this section is simply ignored. The physical block still works normally, just without the floating label.
+
+Lines still use this plugin's own `&`/`&#RRGGBB` color codes, converted internally to the MiniMessage format FancyHolograms actually renders its text as, so a shader-trigger hex color survives exactly instead of possibly showing wrong or not animating at all.
 
 ## Full Command Reference
 

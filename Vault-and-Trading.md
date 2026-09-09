@@ -43,6 +43,16 @@ Right-click a cosmetic item to claim it. **It doesn't matter how**: holding it a
 
 > Since 4.18.0, claiming is processed before any other plugin gets a chance to cancel the click for its own reasons (a combat/dungeon plugin treating every right-click as a weapon swing, for example). If claiming ever seems to only work sometimes depending on what you're looking at, make sure you're on 4.18.0 or newer.
 
+## Giving Vouchers Directly (Admin)
+
+`/cosmetics extract` (above) requires the target to already own the cosmetic. To hand out a cosmetic as a physical, claimable item **without** touching anyone's vault first, for example as a giveaway prize, a store reward, or a gift, use:
+
+```
+/cosmetics givevoucher <player> <type> <id> [amount]
+```
+
+This builds the exact same kind of item `extract` produces (same lore, same right-click-to-claim behavior, works on the ground or in hand) and drops it straight into the target's inventory, `[amount]` copies at once if given. Whoever ends up holding it, even if traded along the way, adds it to their own vault the moment they claim it. There's no ownership check and no vault entry created for anyone until it's claimed.
+
 ---
 
 Next: [Auction House](Auction-House.md)

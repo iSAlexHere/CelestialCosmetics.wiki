@@ -19,7 +19,8 @@ Base command: `/cosmetics` (aliases: `/cosmetic`, `/ccos`)
 | `/cosmetics crate pity <player> <crate> [reset]` | `celestial.cosmetics.admin` | Check (or reset) a player's pity counter for a crate |
 | `/cosmetics ah` (alias: `/cosmetics auction`) | `celestial.cosmetics.use` | Open the Auction House |
 | `/cosmetics sell <type> <id> [price]` | `celestial.cosmetics.use` | List an owned cosmetic for sale |
-| `/cosmetics give <player> <type> <id> [amount]` | `celestial.cosmetics.admin` | Add copies to a player's vault |
+| `/cosmetics give <player> <type> <id> [amount]` | `celestial.cosmetics.admin` | Add copies directly to a player's vault |
+| `/cosmetics givevoucher <player> <type> <id> [amount]` | `celestial.cosmetics.admin` | Give a physical, claimable voucher item instead (see [Vault & Trading](Vault-and-Trading.md#giving-vouchers-directly)) |
 | `/cosmetics set <player> <type> <id>` | `celestial.cosmetics.admin` | Force-equip a cosmetic |
 | `/cosmetics extract <player> <type> <id>` | `celestial.cosmetics.admin` | Extract an owned copy as a physical item |
 | `/cosmetics clear <player> <type>` | `celestial.cosmetics.admin` | Unequip a category |
@@ -32,9 +33,9 @@ Base command: `/cosmetics` (aliases: `/cosmetic`, `/ccos`)
 ## Player Commands vs. Admin Commands
 
 - **Player** (`celestial.cosmetics.use`, default `true`): opening menus, `search`, `daily`, `crate open`, `ah`, `sell`.
-- **Admin** (`celestial.cosmetics.admin`, default `op`): everything that targets another player or edits state, meaning `give`, `set`, `extract`, `clear`, `reload`, and all `crate` sub-commands except `open`.
+- **Admin** (`celestial.cosmetics.admin`, default `op`): everything that targets another player or edits state, meaning `give`, `givevoucher`, `set`, `extract`, `clear`, `reload`, and all `crate` sub-commands except `open`.
 
-Tab-completion for `<type>` and `<id>` is available to admins on the `give`/`set`/`clear`/`extract` commands.
+Every command and sub-command tab-completes fully, for players and admins alike: `<type>` and `<id>` on `give`/`givevoucher`/`set`/`clear`/`extract`/`sell`, the right sub-command tree for `crate` (including `<crate>` ids and player names at the right position), and player names everywhere one is expected.
 
 ---
 
