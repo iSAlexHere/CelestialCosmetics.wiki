@@ -17,6 +17,7 @@ Base command: `/cosmetics` (aliases: `/cosmetic`, `/ccos`)
 | `/cosmetics crate removeblock [world x y z]` | `celestial.cosmetics.admin` | Unlink a world block |
 | `/cosmetics crate blocks` | `celestial.cosmetics.admin` | List every linked crate block |
 | `/cosmetics crate pity <player> <crate> [reset]` | `celestial.cosmetics.admin` | Check (or reset) a player's pity counter for a crate |
+| `/cosmetics crate resetstock <crate> [type] [id]` | `celestial.cosmetics.admin` | Reopen a crate's limited-stock rewards (all, or just one) and clear their "Won by" list, without touching anyone's vault |
 | `/cosmetics ah` (alias: `/cosmetics auction`) | `celestial.cosmetics.use` | Open the Auction House |
 | `/cosmetics sell <type> <id> [price]` | `celestial.cosmetics.use` | List an owned cosmetic for sale |
 | `/cosmetics give <player> <type> <id> [amount]` | `celestial.cosmetics.admin` | Add copies directly to a player's vault |

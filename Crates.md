@@ -66,6 +66,17 @@ Two equivalent formats:
 
 `broadcast: true` announces server-wide the first time a reward is won, not on repeat wins, since cosmetics are stackable and repeats are normal. See [Vault & Trading](Vault-and-Trading.md).
 
+### Resetting Limited Stock
+
+Reopen a sold-out reward, or clear its "Won by" list, without touching anyone's vault (players keep whatever copies they already won):
+
+```
+/cosmetics crate resetstock <crate>              Reset EVERY reward's stock/winners in that crate
+/cosmetics crate resetstock <crate> <type> <id>  Reset just that one reward
+```
+
+This only clears the global counter and winner list, freeing up the units again for future opens. It never removes a copy that was already granted to a player, so use it for things like restarting a seasonal event's limited pool, not for undoing a specific win.
+
 ## Independent Rolls (rewards above 100% total)
 
 By default, a crate does **one single draw**: every reward's `weight` is only meaningful relative to the others, so the chances across the whole pool always add up to exactly 100%, no matter what numbers you use.
@@ -252,6 +263,7 @@ Lines still use this plugin's own `&`/`&#RRGGBB` color codes, converted internal
 /cosmetics crate removeblock [coords]          Unlink a world block
 /cosmetics crate blocks                        List every linked block
 /cosmetics crate pity <player> <crate> [reset] Check or reset a pity counter
+/cosmetics crate resetstock <crate> [type] [id] Reset limited-stock winners/counters
 /cosmetics daily                               Check your daily-crate cooldowns
 ```
 
