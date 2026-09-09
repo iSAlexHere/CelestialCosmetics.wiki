@@ -77,6 +77,14 @@ Reopen a sold-out reward, or clear its "Won by" list, without touching anyone's 
 
 This only clears the global counter and winner list, freeing up the units again for future opens. It never removes a copy that was already granted to a player, so use it for things like restarting a seasonal event's limited pool, not for undoing a specific win.
 
+To undo just **one or a few specific wins** instead of the whole reward, remove those winners by name:
+
+```
+/cosmetics crate removewinner <crate> <type> <id> <player> [player2...]
+```
+
+Each name found on that reward's winner list is removed from it, and **1 unit of stock is freed back up per name removed**, so the slot(s) they took become available again. Names not currently on the list are reported back and simply skipped. This still never touches anyone's vault, if a player already claimed the cosmetic, they keep it; this only clears them off the limited-reward bookkeeping so the count and the "Won by" list add up again and the freed unit(s) can be won by someone else.
+
 ## Independent Rolls (rewards above 100% total)
 
 By default, a crate does **one single draw**: every reward's `weight` is only meaningful relative to the others, so the chances across the whole pool always add up to exactly 100%, no matter what numbers you use.
@@ -264,6 +272,7 @@ Lines still use this plugin's own `&`/`&#RRGGBB` color codes, converted internal
 /cosmetics crate blocks                        List every linked block
 /cosmetics crate pity <player> <crate> [reset] Check or reset a pity counter
 /cosmetics crate resetstock <crate> [type] [id] Reset limited-stock winners/counters
+/cosmetics crate removewinner <crate> <type> <id> <player>...  Remove specific winners, frees their stock
 /cosmetics daily                               Check your daily-crate cooldowns
 ```
 
