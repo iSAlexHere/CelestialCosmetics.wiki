@@ -4,6 +4,7 @@
 |---|---|---|
 | `celestial.cosmetics.use` | `true` | Open `/cosmetics` and every player menu (vault, Auction House, crates, search) |
 | `celestial.cosmetics.admin` | `op` | Every admin command and the `/cosmetics admin` creation menu |
+| `celestial.cosmetics.crate.broadcast` | `true` | Receives crate win and "now open" server-wide announcements. Sent directly to every player with this permission, not the vanilla `bukkit.broadcast.user` one, so a locked-down LuckPerms setup can't accidentally hide these from regular players |
 | `celestial.cosmetics.<type>.<id>` | *(none)* | Grants **unlimited, non-tradeable** access to a specific cosmetic |
 
 ## Per-cosmetic permissions
