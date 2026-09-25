@@ -1,12 +1,12 @@
 # Crates
 
-A complete crate system: weighted reward tables, keys, seasonal events, globally-limited unique rewards, server-wide broadcasts, and physical crate blocks placed in the world.
+A complete crate system: weighted rewards, keys, seasonal events, globally limited rewards, pity, server-wide announcements, physical crate blocks and [built-in holograms](Crate-Holograms).
 
-## Crate Types
+## Crate types
 
 | Type | `always-open` | Behavior |
 |---|---|---|
-| **Simple crate** | `true` | Always available. Usually opened by paying currency directly. |
+| **Simple crate** | `true` | Always available. Usually opened with a key or by paying. |
 | **Seasonal crate** | `false` | Closed by default. An admin opens it for a limited time (or permanently) for events. |
 
 ## Configuration (`crates.yml`)
@@ -14,268 +14,219 @@ A complete crate system: weighted reward tables, keys, seasonal events, globally
 ```yaml
 crates:
   celestial:
-    display: "&#F0F43CCelestial Crate"
+    display: '&#F0F43CCelestial Crate'
     icon: ENDER_CHEST
-    price: 0                # 0 = key-only, no currency purchase option
-    always-open: false       # seasonal, admin controls the open window
+    price: 0                 # 0 = keys only, no paid opening
+    currency: credits        # optional, a different currency for this crate
+    always-open: false       # seasonal: an admin controls the open window
+    pity-threshold: 40       # optional, see Pity
+    key-icon:                # optional, the look of this crate's keys
+      material: TRIPWIRE_HOOK
+      name: '&#F0F43CCelestial Key'
+      custom-model-data: 0
+      custom-item: ''        # or a Nexo/Oraxen/ItemsAdder item id
     rewards:
       - type: set
         id: rainbow
         weight: 1
-        stock: 1              # only 1 copy will EVER be won on the server
-        broadcast: true       # announce server-wide when someone wins it
+        stock: 1             # only 1 copy will EVER be won on the server
+        broadcast: true      # announce server-wide when someone wins it
+        pity: true           # counts for the pity guarantee
       - type: set
         id: aurora
         weight: 2
         stock: 3
-      - "set:metallic:2:5"     # shorthand: type:id:weight:stock
-      - "tag:red_shake:8"      # shorthand without stock = unlimited
+        broadcast: true
+      - 'set:metallic:2:5'   # shorthand: type:id:weight:stock
+      - 'tag:red_shake:8'    # shorthand without stock = unlimited
     announce:
-      interval: 300            # seconds between chat reminders while open
-      messages:
-        - "&#F0F43C&l✦ &fThe {crate} &fis OPEN! &7({time} left) &fUse &e/cosmetics crates &#F0F43C&l✦"
+      interval: 300          # seconds between announcements while open
+      messages: [...]        # see Crate messages
+    hologram:
+      lines: [...]           # see Crate Holograms
+    blocks:
+      - { world: world, x: 100, y: 65, z: 200 }
 
   starter:
-    display: "&7Starter Crate"
+    display: '&7Starter Crate'
     icon: CHEST
     price: 250
     always-open: true
     rewards:
-      - "chatcolor:fire:10"
-      - "emoji:rainbow:15"
+      - 'chatcolor:fire:10'
+      - 'emoji:rainbow:15'
 ```
 
-### Reward Entry Formats
+### Reward formats
 
-Two equivalent formats:
+- **Shorthand:** `'type:id:weight'` or `'type:id:weight:stock'`
+- **Map:** supports every option (`stock`, `broadcast`, `pity`)
 
-- **Shorthand string:** `"type:id:weight"` or `"type:id:weight:stock"`
-- **Full map:** supports every option including `broadcast`
+Any cosmetic type can be a reward, including `generalstats` and `set`.
 
-```yaml
-- type: set
-  id: aurora
-  weight: 2
-  stock: 3
-  broadcast: true
-```
+## Odds
 
-### Global Stock
+*Changed in 4.27.0.*
 
-`stock: N` makes a reward **globally limited across the entire server**. Once N players have won it (tracked in SQLite, claimed atomically so simultaneous crate openings can never both win the last copy), it disappears from the pool and shows **SOLD OUT** in the preview. Omit `stock` (or set it to a shorthand string without a 4th value) for unlimited rewards.
+Every open draws **exactly one** reward from a fairly weighted pool: a reward's real chance is its `weight` divided by the total weight of the rewards still available. The crate lore shows each reward's weight **exactly as typed** (a weight of `250` reads "Chance: 250%"), so you control what players see; the real draw still uses the true share behind the scenes. Sold-out rewards leave the pool.
 
-`broadcast: true` announces server-wide the first time a reward is won, not on repeat wins, since cosmetics are stackable and repeats are normal. See [Vault & Trading](Vault-and-Trading.md).
+> "Independent rolls" were removed in 4.27.0. A crate always gives one reward per open.
 
-### Resetting Limited Stock
+## Global stock
 
-Reopen a sold-out reward, or clear its "Won by" list, without touching anyone's vault (players keep whatever copies they already won):
+`stock: N` makes a reward **limited across the whole server** (or network). Once N copies have been won (claimed atomically, so two simultaneous opens can never both win the last copy), it leaves the pool and shows **SOLD OUT** in the preview. Omit `stock` for unlimited rewards.
 
-```
-/cosmetics crate resetstock <crate>              Reset EVERY reward's stock/winners in that crate
-/cosmetics crate resetstock <crate> <type> <id>  Reset just that one reward
-```
+`broadcast: true` announces the win server-wide the first time a player wins it.
 
-This only clears the global counter and winner list, freeing up the units again for future opens. It never removes a copy that was already granted to a player, so use it for things like restarting a seasonal event's limited pool, not for undoing a specific win.
+The rewards preview lists who won each limited reward, optionally with the date and the open number (see [Limited Editions](Limited-Editions#crate-winners-list)).
 
-To undo just **one or a few specific wins** instead of the whole reward, remove those winners by name:
+### Resetting stock
 
 ```
+/cosmetics crate resetstock <crate>               reset every reward of that crate
+/cosmetics crate resetstock <crate> <type> <id>   reset one reward
 /cosmetics crate removewinner <crate> <type> <id> <player> [player2...]
 ```
 
-Each name found on that reward's winner list is removed from it, and **1 unit of stock is freed back up per name removed**, so the slot(s) they took become available again. Names not currently on the list are reported back and simply skipped. This still never touches anyone's vault, if a player already claimed the cosmetic, they keep it; this only clears them off the limited-reward bookkeeping so the count and the "Won by" list add up again and the freed unit(s) can be won by someone else.
+`resetstock` clears the counter and the "Won by" list. `removewinner` removes specific names and frees 1 unit of stock per name. Neither ever removes a cosmetic a player already received.
 
-## Independent Rolls (rewards above 100% total)
+## Pity
 
-By default, a crate does **one single draw**: every reward's `weight` is only meaningful relative to the others, so the chances across the whole pool always add up to exactly 100%, no matter what numbers you use.
+Flag rare rewards with `pity: true` and give the crate a `pity-threshold`. If a player opens the crate that many times **in a row without any pity reward**, the next open is **guaranteed** to give one (picked among the pity rewards by weight). The counter is per player per crate and resets whenever a pity reward is won.
 
-Set `independent-rolls: true` on a crate to change that entirely: **every reward rolls its own chance separately**, `weight` is read as a literal 0-100 percentage, and a single open can win **0, 1, or several rewards at once**. Nothing stops you from setting six rewards to 30% each:
+```
+/cosmetics crate pity <player> <crate>          show a player's counter
+/cosmetics crate pity <player> <crate> reset    reset it
+```
+
+## Daily keys
+
+Any crate can give keys on login on a cooldown (`daily: true`, `daily-keys`, `daily-cooldown-hours`). See **[Daily Rewards](Daily-Rewards)**.
+
+## Opening a crate
+
+- **With a key:** uses 1 key.
+- **By paying:** only if `price > 0`; always asks for confirmation first.
+- A **roulette animation** spins and slows down onto the prize. The reward is granted before the animation starts, so closing the menu never loses it. A player can only run one open at a time, so an open can't be triggered twice.
+
+Every win adds a real, stackable copy to the vault. Duplicates are extra copies to keep, trade or sell.
+
+## Rewards preview
+
+Shift-click a crate in the menu, left-click a crate block, click the crate name in a chat message, or run `/cosmetics crate preview <crate>`:
+
+- every reward with its chance
+- stock left for limited rewards and who won them
+- a full preview line for Sets, built with the viewer's own name
+- **Open with Key** and **Buy & Open** buttons
+
+## Crate messages
+
+Announcements (`announce.messages`) and the `crate-won`, `crate-duplicate`, `crate-pity-triggered` and `crate-broadcast` messages <sup>(since 4.27.6)</sup> can be a single line or a **block of lines**:
 
 ```yaml
-crates:
-  mega:
-    independent-rolls: true
-    rewards:
-      - type: tag
-        id: fire
-        weight: 30        # 30% chance, checked on its own
-      - type: emoji
-        id: rainbow
-        weight: 30        # also 30%, rolled independently
-      - type: set
-        id: aurora
-        weight: 5         # a rare bonus, can land alongside the others
+announce:
+  interval: 300
+  messages:
+  - - '&#F5F5B4-----------------------------------------------------'
+    - '<center>&#F0F0BC&l✦ &l{crate} &#F0F0BC&l✦'
+    - '<center>&fis &a&lOPEN &7({time} left)'
+    - '<center>&7Click the crate name to see its rewards'
+    - '&#F5F5B4-----------------------------------------------------'
 ```
 
-Each reward in the list gets its own independent roll against its own `weight`, so the six 30%'s above don't compete with each other at all, an open can hand out anywhere from nothing to every single one of them. Stock limits and duplicate-doesn't-consume-stock still apply per reward exactly as normal; the only thing that doesn't apply in this mode is **pity** (guaranteed luck only makes sense for a single mutually-exclusive draw, so pity settings are ignored on a crate with `independent-rolls: true`). A key or payment is still consumed even if nothing hits; the player is told there was no luck this time (`messages.crate-independent-none`).
+- One announcement is picked at random every `interval` seconds while the crate is open.
+- `<center>` at the start of a line centers it in chat (measured per character, bold included).
+- `{crate}` becomes the crate's name as a **clickable link** that opens its rewards preview, with the hover text `crate-click-hover`.
+- `{time}` and `{price}` also work in announcements.
 
-Leave `independent-rolls` unset (or `false`) to keep the classic single-draw behavior exactly as before, this is fully opt-in per crate.
-
-## Pity / Guaranteed Luck
-
-A pity system prevents long unlucky streaks. Flag the "rare" rewards in a crate with `pity: true`, and give the crate a `pity-threshold`:
-
-```yaml
-crates:
-  celestial:
-    pity-threshold: 40          # unset = pity disabled for this crate
-    rewards:
-      - type: set
-        id: rainbow
-        weight: 1
-        pity: true              # this reward counts toward the pity guarantee
-```
-
-If a player opens the crate `pity-threshold` times **in a row without landing any `pity: true` reward**, the next open is **guaranteed** to give one of them (chosen among the pity-flagged rewards, respecting their relative weights). The counter is tracked per player per crate and resets the moment a pity reward is won, whether by luck or by the guarantee.
-
-```
-/cosmetics crate pity <player> <crate>          Show a player's current counter / threshold
-/cosmetics crate pity <player> <crate> reset    Reset it to zero
-```
-
-## Daily-Login Keys
-
-Any crate can hand out keys automatically on login:
-
-```yaml
-crates:
-  daily:
-    display: "&aDaily Crate"
-    icon: CHEST
-    daily: true                 # enable the daily-login key
-    daily-keys: 1               # how many keys to grant per claim
-    daily-cooldown-hours: 24    # hours between claims (decimals allowed)
-```
-
-With `daily: true`, every player receives `daily-keys` keys for that crate the first time they log in after `daily-cooldown-hours` have passed since their last claim. Players check their remaining cooldown with `/cosmetics daily`. Full page: **[Daily Rewards](Daily-Rewards.md)**.
-
-## Opening a Crate
-
-- **With a key:** consumes 1 key item, always free.
-- **By paying:** only available if `price > 0`; deducts currency, always with a confirmation prompt first.
-- Either way, a **CS:GO-style roulette animation** plays: a reel of possible prizes spins and decelerates onto the winning item, with building sound cues. The reward is already granted before the animation starts, so closing the menu early never costs you the prize.
-
-Every win, repeat or not, adds a real, stackable copy to the winner's vault (see [Vault & Trading](Vault-and-Trading.md)). There is no "you already own this" penalty and no currency substitute; duplicates are simply extra copies, ready to keep, trade, or sell.
-
-## The Rewards Preview
-
-Shift-click a crate (or left-click a [physical crate block](#physical-crate-blocks)) to open the rewards preview:
-
-- Every possible reward with its live win chance (recalculated against only the currently-available pool, so sold-out items don't skew the percentages for what's left)
-- Stock remaining for limited rewards
-- Who has already won a limited reward (`Won by: Player1, Player2...`)
-- A full set-preview line for Set rewards, composed live with the viewing player's own name
-- **Open with Key** and **Buy & Open** buttons directly inside the preview (buy also goes through a confirmation menu)
+Win messages live in the [language file](Translations#multi-line-crate-messages). Announcements go to players with `celestial.cosmetics.crate.broadcast` (default: everyone).
 
 ## Keys
 
-Keys are physical, tradeable items tied to a specific crate.
+Keys are physical, tradeable items tied to one crate. Right-click a key to open its crate.
 
 ```
 /cosmetics crate givekey <player> <crate> [amount]
 ```
 
-Right-clicking a key in hand opens its crate directly.
+Their look comes from `crates.<id>.key-icon` (`material`, `name`, `lore`, `custom-model-data`, `custom-item`, `texture`). `%celestial_keys_<crate>%` shows how many a player holds.
 
-## Seasonal Crate Admin Commands
+## Seasonal crates
 
 ```
 /cosmetics crate enable <crate> <7d|12h30m|always>
 /cosmetics crate disable <crate>
 ```
 
-Duration format accepts any combination of `d`/`h`/`m`/`s` (e.g. `3d12h`, `90m`). The open/closed state and remaining time survive server restarts (stored in SQLite) and the periodic chat announcements (`announce:` in config) automatically resume.
+Durations combine `d`, `h`, `m` and `s` (`3d12h`, `90m`). The open state and remaining time survive restarts, and announcements resume on their own.
 
-## Physical Crate Blocks
+## Physical crate blocks
 
-Place any block in the world, such as a chest, ender chest, shulker box, or a custom ItemsAdder/Oraxen/Nexo block, and link it to a crate:
+Link any block (chest, ender chest, a Nexo/Oraxen/ItemsAdder block...) to a crate:
 
 ```
-/cosmetics crate setblock <crate>            (then right-click the block)
-/cosmetics crate setblock <crate> <world> <x> <y> <z>   (direct, works from console)
-/cosmetics crate removeblock                 (then right-click the block)
-/cosmetics crate blocks                      (list every linked block and its coordinates)
+/cosmetics crate setblock <crate>                        then right-click the block
+/cosmetics crate setblock <crate> <world> <x> <y> <z>    direct, works from console
+/cosmetics crate removeblock                             then right-click the block
+/cosmetics crate blocks                                  list every linked block
 ```
 
-- **Right-click** the block to open the crate (key or paid, same logic as the menu).
-- **Left-click** the block to open the rewards preview.
-- Linked blocks are **protected from being broken** until explicitly unlinked with `removeblock`.
+- **Right-click** opens the crate, **left-click** opens the preview.
+- Linked blocks **can't be broken** until unlinked.
+- A [hologram](Crate-Holograms) appears above each linked block.
 
-### Default block locations (config)
-
-Instead of (or alongside) linking blocks by hand, a crate can declare its own default location(s) directly in `crates.yml`. They're auto-linked every time the server starts or you `/cosmetics reload`, so no clicking is required:
+Blocks can also be declared in `crates.yml` and are linked on every start and reload:
 
 ```yaml
 crates:
   celestial:
     blocks:
       - { world: world, x: 100, y: 65, z: 200 }
-      - "world;-50;70;12"        # shorthand string form also accepted
+      - 'world;-50;70;12'
 ```
 
-This is **additive only**. Removing an entry from `blocks:` later does **not** un-link the physical block; use `/cosmetics crate removeblock` for that. Manually-linked blocks (via `/cosmetics crate setblock`) and config-declared ones coexist fine; a crate can have both.
+This only adds links: removing an entry doesn't unlink the block; use `removeblock` for that.
 
-### Hologram label (FancyHolograms)
+## Custom menu backgrounds
 
-If **[FancyHolograms](https://modrinth.com/plugin/fancyholograms)** is installed, every linked crate block, whether config-declared or manually set, gets a small floating label above it, created/updated automatically (no extra setup):
-
-```
-Celestial Crate
-LIMITED Cosmetics Crate
-```
-
-Whether a crate shows as **Limited** or **Normal** is auto-detected from its rewards: any reward with a global `stock` cap makes the crate Limited. Override it explicitly, or turn the label off for one crate, with:
+A crate's own menus can use a resource-pack background image:
 
 ```yaml
 crates:
   celestial:
-    hologram:
-      limited: true    # force Limited/Normal instead of auto-detecting
-      enabled: false   # hide the label just for this crate
+    custom-gui:              # the pay-confirm menu
+      image: crate_menu_bg   # glyph / font image name
+      offset: -88
+      text: '&f&lCelestial Crate'
+    custom-gui-preview:      # the 54-slot rewards preview
+      image: crate_preview_bg
+      offset: -88
 ```
 
-Global appearance lives in `config.yml` under `crate-holograms:` — text templates plus every FancyHolograms display option, all optional beyond `enabled`/`height-offset`:
+See [GUI Customization](GUI-Customization#custom-menu-backgrounds).
 
-```yaml
-crate-holograms:
-  enabled: true
-  height-offset: 1.6          # blocks above the block's centre
-  billboard: CENTER           # FIXED | VERTICAL | HORIZONTAL | CENTER (always faces the player)
-  text-alignment: CENTER      # LEFT | CENTER | RIGHT
-  text-shadow: true
-  see-through: false          # true = renders through walls/blocks
-  background: 'NONE'          # a hex RRGGBB, or NONE/DEFAULT for FancyHolograms' own background
-  scale: 1.0                  # uniform scale, 1.0 = normal size
-  visibility-distance: 0      # blocks; 0 = FancyHolograms' own default render distance
-  lines-normal:
-    - '&f{crate}'
-    - '&7Cosmetics Crate'
-  lines-limited:
-    - '&f{crate}'
-    - '&c&lLIMITED &7Cosmetics Crate'
-```
-
-`{crate}` is replaced with the crate's `display` name. Without FancyHolograms installed, this section is simply ignored. The physical block still works normally, just without the floating label.
-
-Lines still use this plugin's own `&`/`&#RRGGBB` color codes, converted internally to the MiniMessage format FancyHolograms actually renders its text as, so a shader-trigger hex color survives exactly instead of possibly showing wrong or not animating at all.
-
-## Full Command Reference
+## Commands
 
 ```
-/cosmetics crates                              Open the crates browse menu
-/cosmetics crate open <crate>                  Open a crate (uses a key if you have one)
-/cosmetics crate givekey <player> <crate> [n]  Give keys
-/cosmetics crate enable <crate> <duration>     Open a seasonal crate
-/cosmetics crate disable <crate>               Close a seasonal crate
-/cosmetics crate setblock <crate> [coords]     Link a world block to a crate
-/cosmetics crate removeblock [coords]          Unlink a world block
-/cosmetics crate blocks                        List every linked block
-/cosmetics crate pity <player> <crate> [reset] Check or reset a pity counter
-/cosmetics crate resetstock <crate> [type] [id] Reset limited-stock winners/counters
-/cosmetics crate removewinner <crate> <type> <id> <player>...  Remove specific winners, frees their stock
-/cosmetics daily                               Check your daily-crate cooldowns
+/cosmetics crates                                            open the crates menu
+/cosmetics crate open <crate>                                open a crate (key or pay)
+/cosmetics crate preview <crate>                             show its rewards
+/cosmetics crate givekey <player> <crate> [amount]           give keys
+/cosmetics crate enable <crate> <7d12h|always>               open a seasonal crate
+/cosmetics crate disable <crate>                             close it
+/cosmetics crate setblock <crate> [world x y z]              link a block
+/cosmetics crate removeblock                                 unlink a block
+/cosmetics crate blocks                                      list linked blocks
+/cosmetics crate pity <player> <crate> [reset]               show or reset pity
+/cosmetics crate resetstock <crate> [type] [id]              reset stock and winners
+/cosmetics crate removewinner <crate> <type> <id> <player>...  remove winners
+/cosmetics daily                                             daily key cooldowns
+/cosmetics help crate                                        this list in-game
 ```
+
+Crates can also be created and edited in the [Web Panel](Web-Panel): rewards with their real chances, announcements, menu backgrounds and the hologram. Blocks are linked in-game or in `crates.yml`.
 
 ---
 
-Next: [Daily Rewards](Daily-Rewards.md) · [GUI Customization](GUI-Customization.md)
+Next: [Crate Holograms](Crate-Holograms)

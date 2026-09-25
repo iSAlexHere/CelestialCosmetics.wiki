@@ -1,58 +1,67 @@
 # Chat Emojis
 
-**Chat Emojis** let players type a `:shortcode:` in chat and have it replaced with a glyph, normally a custom glyph from an ItemsAdder font pack.
+**Chat Emojis** let players type a `:shortcode:` in chat and have it replaced with a glyph, normally a custom glyph from your resource pack.
 
-They are the one cosmetic type that is **never equipped**. There's no "active" chat emoji: simply having access to one lets a player use it in any message, as many times as they like, combined with any others they own. Nothing is stored as a selection, access alone is the whole feature.
+They are the one cosmetic type that is **never equipped**. Having access to one lets a player use it in any message, as many times as they like, together with any others they own.
 
 ## How it works
 
-1. A player types a message containing a shortcode, e.g. `gg :fire: nice run :star:`.
-2. For each shortcode in the message, the plugin checks whether the player has that emoji's permission.
-3. Ones they have access to are replaced with the configured `value` glyph. Ones they don't are **left exactly as typed**, with no error and no stripping.
+1. A player types a message with shortcodes, for example `gg :fire: nice run :star:`.
+2. For each shortcode, the plugin checks whether the player has access to that emoji.
+3. Ones they have are replaced with the emoji's glyph. Ones they don't are **left exactly as typed**, with no error.
 
-## Configuration (`chatemojis.yml`)
+## Live suggestions
+
+*Since 4.24.0.*
+
+Type the start of a shortcode, for example `:sm`, and press **Tab**: the vanilla suggestion popup lists every matching emoji the player has access to. Picking one fills in the rest, closing colon included.
+
+## Configuration (`cosmetics/chatemojis.yml`)
 
 ```yaml
 chat-emojis:
   smile:
-    display: "&eSmile"                 # shown in the menu
-    shortcode: ":smile:"               # what the player types in chat
-    value: ""                    # the glyph it becomes (from your font pack)
+    display: '&eSmile'               # name in the menu
+    shortcode: ':smile:'             # what the player types
+    value: '{glyph:smile}'           # the glyph it becomes
     icon: YELLOW_DYE
     permission: celestial.cosmetics.chatemoji.smile
   heart:
-    display: "&cHeart"
-    shortcode: ":heart:"
-    value: ""
+    display: '&cHeart'
+    shortcode: ':heart:'
+    value: '{glyph:heart}'
     icon: RED_DYE
-    permission: celestial.cosmetics.chatemoji.heart
 ```
 
 | Field | Required | Meaning |
 |---|---|---|
-| `display` | yes | Name shown in the browse menu |
-| `shortcode` | yes | The literal text a player types (e.g. `:fire:`) |
-| `value` | yes | The replacement glyph, usually a private-use `\uE0xx` character from an ItemsAdder pack |
-| `icon` | yes | Menu icon material (or `PLAYER_HEAD` + `texture:`) |
+| `display` | yes | Name shown in the menu |
+| `shortcode` | yes | The text a player types, for example `:fire:` |
+| `value` | yes | The replacement: a `{glyph:id}` token or a raw character from your pack |
+| `icon` | yes | Menu icon (Material, `PLAYER_HEAD` + `texture:`, `custom-model-data` or `custom-item`) |
 | `permission` | no | Defaults to `celestial.cosmetics.chatemoji.<id>` |
 
-> The default file ships ~22 common shortcodes (`:smile:`, `:heart:`, `:fire:`, `:star:`, `:crown:`, …) with **placeholder glyphs**. Replace each `value:` with the real character from your resource pack for them to render.
+`{glyph:id}` tokens work with ItemsAdder, Nexo and Oraxen alike. With Nexo and Oraxen the plugin draws the real glyph itself, so it shows correctly in any chat plugin. Emojis keep their own colors. See [ItemsAdder, Nexo & Oraxen](Resource-Pack-Plugins).
 
 ## Granting access
 
-Because access is the whole feature, chat emojis are usually handed out by **permission**, straight to a rank:
+Chat emojis are usually handed out by **permission**, straight to a rank:
 
 ```
 /lp group vip permission set celestial.cosmetics.chatemoji.fire true
-/lp group vip permission set celestial.cosmetics.chatemoji.* true      # all of them
+/lp group vip permission set celestial.cosmetics.chatemoji.* true
 ```
 
-You can also give a real, tradeable vault copy with `/cosmetics give <player> chatemoji <id>` if you'd rather distribute them like other cosmetics (e.g. as crate rewards). See [Permissions](Permissions-Reference.md) and [Vault & Trading](Vault-and-Trading.md).
+You can also give a real, tradeable copy with `/cosmetics give <player> chatemoji <id>`, for example as a crate reward. See [Permissions](Permissions-Reference) and [Vault & Trading](Vault-and-Trading).
+
+## With other chat plugins
+
+The shortcodes are replaced before the chat line is formatted, so they work with [CelestialChat](CelestialChat) and most chat formatters. If another plugin formats chat before CelestialCosmetics sees the message, raise that plugin's priority setting so it runs later.
 
 ## Requirements
 
-Chat emojis only *look* like emojis if the glyph exists in the player's resource pack. That means **ItemsAdder** (or another font pack that maps the private-use characters). Without a pack, players see the raw `value` character (often a blank box).
+A chat emoji only looks like an emoji if the glyph exists in the player's resource pack (ItemsAdder, Nexo or Oraxen). Without the pack, players see the raw character, often a box.
 
 ---
 
-Next: [Sets](Sets.md)
+Next: [Sets](Sets)

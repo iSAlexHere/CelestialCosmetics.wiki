@@ -1,82 +1,95 @@
 # Placeholders Reference
 
-CelestialCosmetics registers a PlaceholderAPI expansion under the identifier `celestial`.
+CelestialCosmetics registers a PlaceholderAPI expansion with the identifier `celestial`.
+
+## Cosmetics
 
 | Placeholder | Returns |
 |---|---|
-| `%celestial_tag%` | Equipped Tag value (empty if none) |
-| `%celestial_emoji%` | Equipped Emoji, prefixed with a space (empty if none) |
-| `%celestial_namecolor%` | Equipped Name Color code (falls back to `namecolor-default`) |
-| `%celestial_namecolor_legacy%` | Same, but snapped to the nearest of the 16 legacy colors as a plain `&x` code, see [below](#namecolor_legacy-and-the-overhead-nametag) |
-| `%celestial_chatcolor%` | Equipped Chat Color code (falls back to `chatcolor-default`) |
-| `%celestial_rebirth%` | Fully styled rebirth/prestige display (falls back to `rebirth-default-style`, then the raw source value) |
-| `%celestial_customstat1%` | Same as `%celestial_rebirth%`, but for the Custom Stat 1 slot (own placeholder, own styles, empty until configured) |
-| `%celestial_customstat2%` | Same idea, Custom Stat 2 slot |
-| `%celestial_customstat3%` | Same idea, Custom Stat 3 slot |
-| `%celestial_rank%` | Full rank image for **chat** (`{effect}{background}:offset:{text}`) |
-| `%celestial_rank_tab%` | Same rank image for **TAB** (uses `%img_offset_-N%`) |
-| `%celestial_rankname%` | Plain rank name, no color |
-| `%celestial_rankcolor%` | Equipped rank **effect** code |
-| `%celestial_rankbg%` | Equipped rank **background** glyph |
+| `%celestial_tag%` | Equipped Tag (empty if none) |
+| `%celestial_emoji%` | Equipped Emoji, with a space before it (empty if none) |
+| `%celestial_namecolor%` | Equipped Name Color code (else `namecolor-default`) |
+| `%celestial_namecolor_legacy%` | The same, rounded to the nearest of the 16 legacy colors, see [below](#celestial_namecolor_legacy-and-the-overhead-nametag) |
+| `%celestial_chatcolor%` | Equipped Chat Color code (else `chatcolor-default`) |
+| `%celestial_rebirth%` | Styled rebirth value (else the default style, else the raw value) |
+| `%celestial_customstat1%` / `2` / `3` | Styled Custom Stat values, same logic |
+| `%celestial_generalstats%` | Equipped General Stats cosmetic, every slot styled and joined (else `general-stats-default-style`) |
 | `%celestial_glow%` | Equipped Glow color name |
-| `%celestial_set%` | Active Set name |
-| `%celestial_keys_<crateId>%` | Keys the player holds for a given crate (e.g. `%celestial_keys_celestial%`) |
+| `%celestial_set%` | Active Set's display name |
+| `%celestial_keys_<crate>%` | Keys the player holds for that crate, e.g. `%celestial_keys_celestial%` |
 
-All placeholders resolve through [rank defaults](Rank-System) automatically, so you never need to null-check them in your chat format.
+A disabled category returns an empty value. [Rank defaults](Configuration-Files#rank-defaults) are applied automatically.
 
-## Embedding font-glyph placeholders in a cosmetic's value <sup>(since 4.18.1)</sup>
+## Rank
 
-`tag`, `emoji`, `namecolor`, `chatcolor`, `rankcolor`, `rankbg`, `rebirth`, and `customstat1/2/3` all resolve any PlaceholderAPI placeholder you embed directly in that cosmetic's `value:` (or, for rebirth/custom stats, its `prefix:`/`suffix:`) before returning it. That means an ItemsAdder offset like `%img_offset_-40%` or an Oraxen/Nexo glyph shift like `%oraxen_shift_15%` typed straight into a tag or emoji's `value:` renders correctly, without needing the plugin that composes your final chat line (AlonsoChat, EssentialsX, vanilla, whatever) to also support "nested placeholders" itself.
+| Placeholder | Returns |
+|---|---|
+| `%celestial_rank%` | The full rank plate, **chat** form. Always the plate. |
+| `%celestial_rank_tab%` | The full rank plate, **TAB** form. Always the plate. |
+| `%celestial_rank_self%` | The player's own rank as **their** client can show it: the plate, or the text fallback |
+| `%celestial_rank_tab_self%` | The same, TAB form |
+| `%celestial_rankname%` | The plain rank name (the group's `name`) |
+| `%celestial_rankcolor%` | The equipped Rank Effect code |
+| `%celestial_rankbg%` | The equipped Rank Background glyph |
 
-This also covers `%celestial_rank%` and `%celestial_rank_tab%`: if you embed a glyph placeholder inside the equipped Rank Effect's or Rank Background's `value:` in `rankcolors.yml`/`rank-backgrounds.yml`, it resolves the same way once composed into the full rank image.
+## Relational (per viewer)
 
-```yaml
-# tags.yml
-tags:
-  aligned:
-    display: "&6Aligned Tag"
-    value: "%oraxen_shift_15%[&6TAG&f]%oraxen_neg_shift_15%"
-    icon: NAME_TAG
-    permission: celestial.cosmetics.tag.aligned
-```
+| Placeholder | Returns |
+|---|---|
+| `%rel_celestial_rank%` | The target's rank as **this viewer** should see it (chat form) |
+| `%rel_celestial_rank_tab%` | The same, TAB form |
+| `%rel_celestial_rank_reversed%` | Like `%rel_celestial_rank%` with viewer and target swapped, for plugins that pass them the other way |
+| `%rel_celestial_rank_tab_reversed%` | TAB form of the reversed variant |
 
-If a placeholder embedded this way still shows as literal text instead of resolving, first confirm it works on its own with `/papi parse <player> %oraxen_shift_15%`. If that resolves fine but it still doesn't inside the cosmetic, make sure you're on **4.18.1+**.
+The relational and `_self` forms only differ from the plain ones when `rank-display.legacy-fallback.enabled` is `true`. See [Legacy Clients](Legacy-Clients) for which one to use where.
 
 ## Chat format example
 
 ```yaml
-"%celestial_rank% %celestial_namecolor%{name} %celestial_tag%%celestial_emoji%&8» %celestial_chatcolor%{message}"
+"%celestial_generalstats% %celestial_tag% %rel_celestial_rank% %celestial_namecolor%{name}%celestial_emoji% &8» %celestial_chatcolor%{message}"
 ```
+
+Put `%celestial_namecolor%` **immediately** before the name: legacy color codes don't reset on their own, so the name could inherit a color from whatever came before.
 
 ## TAB
 
-Use the dedicated **`%celestial_rank_tab%`** in TAB (not `%celestial_rank%`), because TAB resolves the `%img_offset%` form of the offset:
-
 ```yaml
 # TAB groups.yml
-tabprefix: "%celestial_rank_tab% "
-customtabname: "%celestial_namecolor%%player%"
-tagprefix: "%celestial_rank_tab% %celestial_namecolor_legacy%"
+_DEFAULT_:
+  tabprefix: '%celestial_rank_tab% '
+  customtabname: '%celestial_namecolor%%player%'
+  tagprefix: '%celestial_namecolor%%celestial_rank_tab% '
 ```
 
-Enable TAB's **nested placeholder support** so the inner `%img_offset_-N%` resolves. Also make sure `placeholder-support` is on for `%celestial_rebirth%`, which resolves another placeholder internally.
+- Use the `_tab` forms in TAB. With ItemsAdder they use the `%img_offset%` form of the offset.
+- With the legacy fallback on, use `%rel_celestial_rank_tab%` instead.
+- With **Oraxen**, turn on `minimessage-support: true` in TAB's config: the `_tab` placeholders return MiniMessage. See [ItemsAdder, Nexo & Oraxen](Resource-Pack-Plugins#oraxen).
+- Keep TAB's placeholder support on so placeholders inside cosmetic values resolve.
 
-Note that `tagprefix` (the overhead nametag) uses `%celestial_namecolor_legacy%`, not the plain hex one. See why right below.
+The `tagprefix` order above (name color first) is the one confirmed to keep [glow](Glows#making-it-reliable-on-every-tab-config) colors reliable.
 
 ### `%celestial_namecolor_legacy%` and the overhead nametag
 
-Minecraft's real overhead nametag (the text floating above a player's head) can **only** render one of the 16 legacy colors, a hard client limitation that applies no matter which plugin builds it, TAB included. Feeding it `%celestial_namecolor%` (arbitrary hex) silently fails to apply any color there, even though the exact same hex works fine in chat, the tablist, and menus.
+The nametag above a player's head can only use one of the **16 legacy colors**, a client limit that applies whatever plugin builds it. A hex `%celestial_namecolor%` there silently shows no color. `%celestial_namecolor_legacy%` rounds the Name Color to the closest legacy color, so it's safe anywhere a scoreboard team color is involved. Everywhere else (chat, tab list, menus) keep the full-color `%celestial_namecolor%`.
 
-`%celestial_namecolor_legacy%` rounds the player's equipped Name Color to whichever of the 16 legacy colors is closest, so it's safe to use anywhere a scoreboard team's color field is involved (a nametag plugin's `tagprefix`, or anything else building on vanilla teams). Everywhere else, in chat, tablist, and GUIs, keep using the full-color `%celestial_namecolor%`.
+## Placeholders and glyphs inside cosmetic values
 
-## Chat vs TAB offset: why two placeholders
+`tag`, `emoji`, `namecolor`, `chatcolor`, `rankcolor`, `rankbg`, the stats and the rank placeholders resolve any PlaceholderAPI placeholder written inside a cosmetic's `value:` (or a stat's `prefix:` / `suffix:`), and turn `{glyph:id}` / `{shift:n}` tokens into the active pack plugin's form. So an ItemsAdder `%img_offset_-40%` or a glyph token inside a tag works even if your chat plugin doesn't support nested placeholders.
 
-ItemsAdder offsets come in two forms: `:offset_-40:` (chat listener) and `%img_offset_-40%` (PlaceholderAPI / TAB). `%celestial_rank%` emits the first, `%celestial_rank_tab%` the second, using the same image but the correct form for each consumer. See [The Rank System](Rank-System).
+```yaml
+tags:
+  aligned:
+    display: '&6Aligned Tag'
+    value: '{shift:15}[&6TAG&f]{shift:-15}'
+    icon: NAME_TAG
+```
 
-## Legacy color bleed
+If an embedded placeholder still shows as text, test it on its own with `/papi parse <player> %placeholder%`.
 
-Legacy color codes don't auto-reset. Put `%celestial_namecolor%` **immediately** before the name, or the name may inherit a color from whatever came before it.
+## CelestialChat placeholders
+
+`%celestialchat_channel%`, `%celestialchat_channel_display%`, `%celestialchat_channel_<id>%` and `%celestialchat_cooldown%`. See [CelestialChat](CelestialChat#placeholders).
 
 ---
 
-Next: [Economy Integration](Economy-Integration)
+Next: [Troubleshooting & FAQ](Troubleshooting-FAQ)

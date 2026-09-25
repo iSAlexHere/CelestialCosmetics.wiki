@@ -11,7 +11,7 @@ BLACK, DARK_BLUE, DARK_GREEN, DARK_AQUA, DARK_RED, DARK_PURPLE, GOLD,
 GRAY, DARK_GRAY, BLUE, GREEN, AQUA, RED, LIGHT_PURPLE, YELLOW, WHITE
 ```
 
-## Configuration (`glows.yml`)
+## Configuration (`cosmetics/glows.yml`)
 
 ```yaml
 glows:
@@ -83,12 +83,13 @@ _DEFAULT_:
 
 Apply the same `tagprefix` order to every group in `groups.yml`, not just `_DEFAULT_`.
 
-Note this uses the full-hex `%celestial_namecolor%` in `tagprefix`, not `%celestial_namecolor_legacy%`. That means the Name Color itself still won't render correctly on the overhead nametag (see the legacy-color limit on [Placeholders Reference](Placeholders-Reference.md#namecolor_legacy-and-the-overhead-nametag) if that matters to you), but its presence there, in that order, is what makes the glow color hold reliably.
+Note this uses the full-hex `%celestial_namecolor%` in `tagprefix`, not `%celestial_namecolor_legacy%`. That means the Name Color itself still won't render correctly on the overhead nametag (see the legacy-color limit on [Placeholders Reference](Placeholders-Reference#celestial_namecolor_legacy-and-the-overhead-nametag) if that matters to you), but its presence there, in that order, is what makes the glow color hold reliably.
 
 ## Notes
 
 - **You can't see your own glow** in first person, so check from another player or third person (F5).
-- Glows can have a per-rank default (see [Rank System](Rank-System)) so members always have one even before unlocking their own.
+- Glows can have a per-group default with `rank-defaults` in `config.yml` (see [Configuration Files](Configuration-Files#rank-defaults)), so members have one before unlocking their own.
+- PacketEvents also powers the client-version check of the [legacy fallback](Legacy-Clients).
 
 ---
 

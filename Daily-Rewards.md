@@ -1,6 +1,6 @@
 # Daily Rewards
 
-Any crate can double as a **daily-login reward**: with daily mode enabled, players automatically receive that crate's keys on login, on a cooldown you set. It's the simplest way to give returning players a reason to log in every day, reusing the whole [crate](Crates.md) reward pipeline you've already configured.
+Any crate can double as a **daily-login reward**: with daily mode enabled, players automatically receive that crate's keys on login, on a cooldown you set. It's the simplest way to give returning players a reason to log in every day, reusing the whole [crate](Crates) reward pipeline you've already configured.
 
 ## Configuration (`crates.yml`)
 
@@ -32,7 +32,7 @@ You can flag **multiple crates** as daily; each tracks its own cooldown per play
 ## How claiming works
 
 - The grant happens **on login**. When a player joins, any daily crate whose cooldown has elapsed since their last claim drops its keys straight into their inventory.
-- The last-claim time is stored per player per crate in SQLite, so cooldowns survive restarts.
+- The last-claim time is stored per player per crate in the database, so cooldowns survive restarts and follow players across a [network](Network-Sync).
 - Keys are the same physical, tradeable key items as any other crate key. The player opens the crate whenever they like (or trades the key away).
 
 ## Checking progress
@@ -48,9 +48,9 @@ Players run:
 ## Tips
 
 - Keep a daily crate `always-open: true` so the keys are always usable.
-- Pair with the [pity system](Crates.md#pity--guaranteed-luck) so daily players are guaranteed something good on a schedule.
-- Use `%celestial_keys_<crate>%` in a scoreboard or TAB to show players how many daily keys they're sitting on. See [Placeholders](Placeholders-Reference.md).
+- Pair with the [pity system](Crates#pity) so daily players are guaranteed something good on a schedule.
+- Use `%celestial_keys_<crate>%` in a scoreboard or TAB to show players how many daily keys they're sitting on. See [Placeholders](Placeholders-Reference).
 
 ---
 
-Next: [GUI Customization](GUI-Customization.md)
+Next: [Economy Integration](Economy-Integration)

@@ -2,11 +2,12 @@
 
 ## Stackable Ownership
 
-Cosmetics in CelestialCosmetics are not a simple on/off permission, they're **counted, stackable inventory**. A player's vault tracks exactly how many copies of each cosmetic they own, stored in SQLite and cached in memory for zero-latency reads.
+Cosmetics in CelestialCosmetics are not a simple on/off permission, they're **counted, stackable inventory**. A player's vault tracks exactly how many copies of each cosmetic they own, stored in the database (SQLite or MySQL) and cached in memory.
 
 - Own 0, 1, or 50 copies of the same cosmetic.
-- Every duplicate from a [crate](Crates.md) win, an [Auction House](Auction-House.md) purchase, or a trade adds a real extra copy. Nothing is ever wasted or converted into currency automatically.
+- Every duplicate from a [crate](Crates) win, an [Auction House](Auction-House) purchase, or a trade adds a real extra copy. Nothing is ever wasted or converted into currency automatically.
 - The vault menu shows exactly how many copies you own on every item's tooltip.
+- [Limited Edition](Limited-Editions) cosmetics cap how many different players can own a copy; every way of granting one below respects that cap.
 
 ## Two Kinds of Access
 
@@ -23,7 +24,7 @@ Clicking any cosmetic in your vault opens a dedicated menu instead of equipping 
 
 - **EQUIP**: always available if you have access (owned or rank-granted)
 - **WITHDRAW**: only shown if you own at least 1 real copy; pulls one copy out as a physical, tradeable item
-- **AUCTION**: only shown if you own at least 1 real copy; prompts a price in chat and lists it on the [Auction House](Auction-House.md)
+- **AUCTION**: only shown if you own at least 1 real copy; prompts a price in chat and lists it on the [Auction House](Auction-House)
 
 Power-user shortcuts still work directly from the vault list: **Shift+Click** extracts instantly, **Right-Click** jumps straight to the sell price prompt.
 
@@ -41,7 +42,7 @@ If you withdraw your *last* copy of something you had equipped, and you have no 
 
 Right-click a cosmetic item to claim it. **It doesn't matter how**: holding it and clicking air or a block both work, and it also works by right-clicking the item while it's still lying on the ground, before you've even picked it up. Claiming always works, even if you already own other copies, that's the point of stacking. There's no "you already own this" block.
 
-> Since 4.18.0, claiming is processed before any other plugin gets a chance to cancel the click for its own reasons (a combat/dungeon plugin treating every right-click as a weapon swing, for example). If claiming ever seems to only work sometimes depending on what you're looking at, make sure you're on 4.18.0 or newer.
+> Claiming is processed before any other plugin can cancel the click for its own reasons (a combat or dungeon plugin treating every right-click as a weapon swing, for example).
 
 ## Giving Vouchers Directly (Admin)
 
@@ -55,4 +56,4 @@ This builds the exact same kind of item `extract` produces (same lore, same righ
 
 ---
 
-Next: [Auction House](Auction-House.md)
+Next: [Auction House](Auction-House)

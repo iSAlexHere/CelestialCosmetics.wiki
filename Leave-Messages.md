@@ -6,7 +6,7 @@ Leave Messages are **opt-in only**. If a player has one equipped, it **replaces*
 
 Delivery bypasses `bukkit.broadcast.user` entirely (the message is sent directly to every online player), so it reaches everyone even on servers whose permission plugin locks that permission down to OPs.
 
-## Configuration (`leavemessages.yml`)
+## Configuration (`cosmetics/leavemessages.yml`)
 
 ```yaml
 leave-messages:

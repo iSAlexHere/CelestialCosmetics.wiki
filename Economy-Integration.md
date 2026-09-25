@@ -23,7 +23,10 @@ Hooks into **any Vault-compatible economy** (EssentialsX, CMI, and most others).
 ### `eddungeons`
 Direct hook into the **EdDungeons Currency API**, for custom currencies (credits, gems…). The `currency` field selects which one. Individual crates can charge a **different** currency with their own `currency:` field.
 
-### `pinnaprison` <sup>(since 4.18.0)</sup>
+### `pinnaprison`
+
+*Since 4.18.0.*
+
 Same idea, direct hook into **PinnaPrison's `CurrencyService`**. Both plugins are by the same author (EdwardBelt) and expose the same shape of API, just under a different class. The `currency` field selects which PinnaPrison currency id to charge (e.g. `credits`, `tokens`, `gems`, whatever you've defined in PinnaPrison). Like `eddungeons`, this checks that the configured currency id actually exists at startup, so a typo shows up in the console instead of silently failing every purchase.
 
 ```yaml
@@ -71,4 +74,4 @@ This plugin syncs cosmetics across servers ([Network Sync](Network-Sync)), but *
 
 ---
 
-Next: [GUI Customization](GUI-Customization)
+Next: [Search](Search)

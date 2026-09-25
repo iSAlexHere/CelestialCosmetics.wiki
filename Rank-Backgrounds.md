@@ -1,57 +1,72 @@
 # Rank Backgrounds
 
-A **Rank Background** is the "plate" image drawn behind the rank text (see [The Rank System](Rank-System)). It's a full cosmetic type (`rankbg`), owned in the vault, equipped from `/cosmetics`, restrictable per rank.
+A **Rank Background** is the plate image drawn behind the rank text (see [The Rank System](Rank-System)). It's a full cosmetic type (`rankbg`): owned in the vault, equipped from `/cosmetics`, and restrictable per rank.
 
-The chosen [Rank Effect](Rank-System) tints the background, so the **same** background can look different per effect. Keep backgrounds **light/greyscale** if you want effects to recolor them cleanly.
+The equipped [Rank Effect](Rank-System) tints the background, so the **same** background looks different with each effect. Keep backgrounds **light or greyscale** if you want effects to recolor them cleanly.
 
-## Configuration (`rank-backgrounds.yml`)
+## Configuration (`cosmetics/rank-backgrounds.yml`)
 
 ```yaml
 rank-backgrounds:
-  plate_short:
-    display: '&fShort Plate'
-    value: '𞄊'                # the ItemsAdder background glyph
-    ranks: [owner, admin]      # OPTIONAL: only these ranks may use it
+  owner_plate:
+    display: '&fOwner Plate'
+    value: '{glyph:owner_plate}'   # the background glyph
+    ranks: [owner]                 # optional: only these groups may use it
+    offset: -35                    # optional: its own text offset
     icon: ITEM_FRAME
-    permission: celestial.cosmetics.rankbg.plate_short
-  plate_wide:
+    permission: celestial.cosmetics.rankbg.owner_plate
+  wide_plate:
     display: '&fWide Plate'
-    value: '𞄒'
-    ranks: [manager, srmod]    # a wider plate, only for long-named ranks
+    value: '{glyph:wide_plate}'
+    ranks: [manager, srmod]
     icon: WHITE_BANNER
-    permission: celestial.cosmetics.rankbg.plate_wide
+
+  defaults:                        # each group's own default plate, see Rank System
+    owner:
+      name: Owner
+      text: '{glyph:owner_text}'
+      background: '{glyph:owner_bg}'
+      offset: '-33'
 ```
 
 | Field | Meaning |
 |---|---|
 | `display` | name shown in the menu |
-| `value` | the ItemsAdder background glyph |
-| `ranks` | *(optional)* LuckPerms groups allowed to use this background |
-| `icon` | menu icon (Material, or `PLAYER_HEAD` + `texture:`) |
+| `value` | the background glyph, preferably a `{glyph:id}` token |
+| `ranks` | *(optional)* LuckPerms groups allowed to use it |
+| `offset` | *(optional)* text offset for this background, overriding the group's own |
+| `icon` | menu icon (Material, `PLAYER_HEAD` + `texture:`, `custom-model-data` or `custom-item`) |
 | `permission` | defaults to `celestial.cosmetics.rankbg.<id>` |
+
+`defaults` is a reserved key, not a cosmetic: it holds each group's name, text, default background and offset.
 
 ## Per-rank restriction
 
-Because backgrounds are sized to fit a rank's text width, a narrow plate won't fit a long rank like **MANAGER**. The optional `ranks:` list controls who can use each background:
+Backgrounds are sized to a rank's text, so a narrow plate won't fit a long rank like **MANAGER**. The `ranks:` list controls who can use each one:
 
-- **Empty / omitted** → every rank may use it.
-- **With ranks** → the background is **hidden in the menu** for other ranks, **can't be equipped** by them, and is **never shown** even if somehow selected.
+- **Empty or missing**: every rank may use it.
+- **With ranks**: it's **hidden in the menu** for other ranks, **can't be equipped** by them, and is **never shown** even if it was equipped before a rank change.
 
-## Per-rank default background
+## Per-background offset
 
-Every rank also has its own **default** background in `rankcolors.yml` (`rank-color.ranks.<group>.background`), used when the player hasn't equipped one. The entries here are the **extra** backgrounds a player can equip on top of that default.
+A wider or narrower plate needs a different offset to center the text. Set `offset:` on the background and it's used instead of the group's `offset` while that background is equipped. Leave it out (or `0`) to use the group's.
 
-Resolution order for the background actually shown:
+## Resolution order
+
 ```
-equipped RANKBG (if allowed for the rank)  →  the rank's default background  →  global default-background
+equipped background (if its ranks allow the group)  ->  the group's default background  ->  rank-display.default-background
 ```
 
-## Equipping & giving
+## Equipping and giving
 
-- **Players:** open `/cosmetics` → Rank Background → click one you own.
+- **Players:** `/cosmetics`, then Rank Background, then click one you own.
 - **Admins:** `/cosmetics give <player> rankbg <id>` (a real, tradeable copy) or `/cosmetics set <player> rankbg <id>` (force-equip).
 
-Backgrounds are earned like any other cosmetic: via [Crates](Crates), given by an admin, or granted by permission.
+Backgrounds are earned like any other cosmetic: from [Crates](Crates), given by an admin, or granted by permission.
+
+## Creating backgrounds
+
+Draw them yourself in your pack plugin, or design them in the **[Rank Badge Forge](Web-Tools#rank-badge-forge)**: it generates the plate images, the glyph config for ItemsAdder, Nexo or Oraxen, and the `rank-backgrounds.yml` entries with `{glyph:id}` tokens.
 
 ---
 

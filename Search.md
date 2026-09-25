@@ -1,6 +1,6 @@
 # Search
 
-With hundreds of cosmetics spread across nine categories, scrolling to find one gets slow. **Search** filters every cosmetic on the server from a single menu.
+With hundreds of cosmetics spread across 16 categories, scrolling to find one gets slow. **Search** finds cosmetics across every category from a single menu.
 
 ## Using it
 
@@ -14,13 +14,13 @@ With hundreds of cosmetics spread across nine categories, scrolling to find one 
 
 ## What it matches
 
-The search scans **every cosmetic category** (tags, rebirth, name/rank/chat colors, emojis, glows, join messages, chat emojis, and sets) and returns any cosmetic whose **display name or id** contains your term.
+The search scans **every category** and returns the cosmetics **you have access to** (owned copies, rank permissions or a set) whose **display name or id** contains your term. [Limited Edition](Limited-Editions) cosmetics are always included, even if you don't own them, so players can discover them.
 
 - **Case-insensitive** and matches **anywhere** in the text (a substring, not just a prefix).
 - Color codes are ignored, so you search the readable name: searching `gold` finds `&#fcd700Gold` without needing the hex.
 - Results are paginated when there are many matches.
 
-From the results menu you interact with each cosmetic exactly as you would in its normal category menu (equip it, preview it, etc.), subject to the same ownership and permission rules. See [Vault & Trading](Vault-and-Trading.md).
+From the results menu you interact with each cosmetic exactly as you would in its normal category menu (equip it, preview it, etc.), subject to the same ownership and permission rules. See [Vault & Trading](Vault-and-Trading).
 
 ## Customizing the menu
 
@@ -29,13 +29,19 @@ The search menu's title and empty-state text are configurable under `search-menu
 ```yaml
 # config.yml
 search-menu:
-  title: "&8Search: &f{query}"
+  slot: 53                 # the Search button on the main menu
+  material: COMPASS
+  name: '&#F5F537&lSearch'
+  title: '&8Search: &f{query}'
   empty:
-    name: "&7No matches for &f{query}"
+    enabled: true
+    material: GRAY_DYE
+    custom-item: ''        # or a Nexo/Oraxen/ItemsAdder item id
+    name: '&7No matches for &f{query}'
 ```
 
-Layout, icons, and slots follow the same rules as every other menu. See [GUI Customization](GUI-Customization.md).
+Layout, icons, and slots follow the same rules as every other menu. See [GUI Customization](GUI-Customization).
 
 ---
 
-Next: [Auction House](Auction-House.md)
+Next: [GUI Customization](GUI-Customization)

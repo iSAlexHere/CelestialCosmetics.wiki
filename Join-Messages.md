@@ -6,7 +6,7 @@ Join Messages are **opt-in only**. If a player has one equipped, it **replaces**
 
 Delivery bypasses `bukkit.broadcast.user` entirely (the message is sent directly to every online player), so it reaches everyone even on servers whose permission plugin locks that permission down to OPs.
 
-## Configuration (`joinmessages.yml`)
+## Configuration (`cosmetics/joinmessages.yml`)
 
 ```yaml
 join-messages:
@@ -35,9 +35,9 @@ Use `{player}` anywhere in `value` and it's replaced with the joining player's n
 
 ## Presets
 
-The shipped `joinmessages.yml` includes **150+ ready-made entrances**: seasonal (Halloween, Christmas, Easter), themed (pirate, ninja, vampire, robotic, cosmic), gemstone, pride, and gradient/animated styles. Delete the ones you don't want, or add your own following the shape above.
+The shipped `joinmessages.yml` includes **ready-made entrances**: seasonal (Halloween, Christmas, Easter), themed (pirate, ninja, vampire, robotic, cosmic), gemstone, pride, and gradient/animated styles. Delete the ones you don't want, or add your own following the shape above.
 
-> **Animated styles:** entries whose colors fall in a resource-pack shader trigger range (e.g. the `#F0F0xx` / `#F5F5xx` / `#FAFAxx` / `#FCFCxx` families in the defaults) light up automatically if your pack drives text effects from those hex codes, the same mechanism used by [Rebirth Colors](Cosmetic-Types.md#static-vs-animated-rebirth-styles). With no such pack they simply render as ordinary colored text.
+> **Animated styles:** entries whose colors fall in a resource-pack shader trigger range (e.g. the `#F0F0xx` / `#F5F5xx` / `#FAFAxx` / `#FCFCxx` families in the defaults) light up automatically if your pack drives text effects from those hex codes, the same mechanism described in [Cosmetic Types](Cosmetic-Types#text-effects). With no such pack they simply render as ordinary colored text.
 
 ## Equipping
 
@@ -50,4 +50,4 @@ The shipped `joinmessages.yml` includes **150+ ready-made entrances**: seasonal 
 
 ---
 
-Next: [Leave Messages](Leave-Messages) · [Chat Emojis](Chat-Emojis.md)
+Next: [Leave Messages](Leave-Messages)
